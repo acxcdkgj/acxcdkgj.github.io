@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>cjt-kg · 把日常的小麻烦，做成顺手的小工具</title>
+  <meta name="description" content="cjt-kg 的个人主页：一名喜欢折腾 Windows 桌面体验的开发者，用 C# 和 .NET 做小而实用的工具。代表项目 DiskClean 磁盘清理。">
+  <meta name="author" content="cjt-kg">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f5f2ec">
+
+  <!-- 站点地址：如果以后绑定了自定义域名，把这里和 og:url 一起改掉 -->
+  <link rel="canonical" href="https://acxcdkgj.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="cjt-kg">
+  <meta property="og:title" content="cjt-kg · 个人主页">
+  <meta property="og:description" content="用 C# 和 .NET 做 Windows 桌面小工具，代表项目 DiskClean 磁盘清理。">
+  <meta property="og:url" content="https://acxcdkgj.github.io/">
+  <meta property="og:image" content="https://acxcdkgj.github.io/assets/avatar.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="cjt-kg · 个人主页">
+  <meta name="twitter:description" content="用 C# 和 .NET 做 Windows 桌面小工具，代表项目 DiskClean 磁盘清理。">
+  <meta name="twitter:image" content="https://acxcdkgj.github.io/assets/avatar.png">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/avatar.png">
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- 在首次绘制前确定主题，避免深色模式下闪白 -->
+  <script>
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem('theme'); } catch (e) {}
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header" id="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="cjt-kg，回到页面顶部">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 20 20" width="20" height="20" focusable="false">
+            <rect x="4" y="1" width="2.4" height="2.4" fill="currentColor"/>
+            <rect x="9" y="1" width="2.4" height="2.4" fill="currentColor"/>
+            <rect x="4" y="3.4" width="2.4" height="2.4" fill="currentColor"/>
+            <rect x="9" y="3.4" width="2.4" height="2.4" fill="currentColor"/>
+            <rect x="1.4" y="5.8" width="2.6" height="2.4" fill="currentColor"/>
+            <rect x="4" y="5.8" width="2.4" height="2.4" fill="currentColor"/>
+            <rect x="9" y="5.8" width="2.4" height="2.4" fill="currentColor"/>
+            <rect x="12" y="5.8" width="2.6" height="2.4" fill="currentColor"/>
+            <rect x="4" y="8.2" width="2.4" height="2.6" fill="currentColor"/>
+            <rect x="9" y="8.2" width="2.4" height="2.6" fill="currentColor"/>
+            <rect x="1.4" y="10.8" width="12.2" height="2.4" fill="currentColor"/>
+            <rect x="1.4" y="13.2" width="12.2" height="2.4" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-name">cjt-kg</span>
+        <span class="brand-path" aria-hidden="true">~/home</span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="主导航">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#about" data-nav="about">关于</a></li>
+          <li><a class="nav-link" href="#projects" data-nav="projects">项目</a></li>
+          <li><a class="nav-link" href="#toolkit" data-nav="toolkit">工具箱</a></li>
+          <li><a class="nav-link" href="#contact" data-nav="contact">联系</a></li>
+        </ul>
+        <a class="nav-github" href="https://github.com/acxcdkgj" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+          <span>GitHub</span>
+        </a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="切换到深色主题">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></g></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a8.4 8.4 0 1 0 10.8 10.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="site-nav">
+          <span class="menu-bar" aria-hidden="true"></span>
+          <span class="menu-bar" aria-hidden="true"></span>
+          <span class="menu-bar" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ 首页 ============ -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="hero-eyebrow">
+            <img class="hero-avatar" src="assets/avatar.png" width="36" height="36" alt="">
+            <span>你好，我是 <strong>cjt-kg</strong></span>
+          </p>
+          <h1 class="hero-title" id="hero-title">
+            把日常的小麻烦，<br>做成顺手<span class="hl">小工具</span>。
+          </h1>
+          <p class="hero-lead">
+            一名喜欢折腾 Windows 桌面体验的开发者，平时用 C# 和 .NET 写点小而实用的东西。
+            最近在打磨 <strong>DiskClean</strong>：先让你看清磁盘里装着什么，再由你决定清不清。
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#projects">
+              <span>看看我的项目</span>
+              <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/acxcdkgj" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+              <span>在 GitHub 找我</span>
+            </a>
+          </div>
+          <ul class="hero-tags" aria-label="关键词">
+            <li>Windows 桌面</li>
+            <li>C# / .NET</li>
+            <li>开源</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual" aria-label="一段模拟的 PowerShell 会话">
+          <div class="terminal" id="terminal">
+            <div class="terminal-bar">
+              <span class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="terminal-title">cjt-kg — pwsh</span>
+              <span class="terminal-badge" aria-hidden="true">UTF-8</span>
+            </div>
+            <div class="terminal-body" id="terminal-body" aria-live="off">
+              <div class="t-line"><span class="t-prompt">PS ~&gt;</span> <span class="t-cmd">whoami</span></div>
+              <div class="t-line t-out" data-type="true">cjt-kg · 开发者 / 工具爱好者</div>
+              <div class="t-line"><span class="t-prompt">PS ~&gt;</span> <span class="t-cmd">Get-Skills</span></div>
+              <div class="t-line t-out" data-type="true">C#  ·  .NET  ·  WPF  ·  Git</div>
+              <div class="t-line"><span class="t-prompt">PS ~&gt;</span> <span class="t-cmd">Get-Project -Featured</span></div>
+              <div class="t-line t-out t-accent" data-type="true">DiskClean —— 看清再清理的磁盘清理工具</div>
+              <div class="t-line"><span class="t-prompt">PS ~&gt;</span> <span class="t-cursor" aria-hidden="true"></span></div>
+            </div>
+            <div class="terminal-foot">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>就绪 · 欢迎来到我的主页</span>
+            </div>
+          </div>
+          <div class="terminal-chip" aria-hidden="true">
+            <span class="chip-dot"></span>
+            <span>正在做：DiskClean</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <dl class="stats reveal" aria-label="一些数字">
+          <div class="stat">
+            <dt>个公开仓库</dt>
+            <dd><span class="stat-num" data-count="5">5</span></dd>
+          </div>
+          <div class="stat">
+            <dt>个精选项目</dt>
+            <dd><span class="stat-num" data-count="1">1</span></dd>
+          </div>
+          <div class="stat">
+            <dt>主力语言</dt>
+            <dd><span class="stat-num stat-word">C#</span></dd>
+          </div>
+          <div class="stat">
+            <dt>最近更新</dt>
+            <dd><span class="stat-num stat-word">2026.12</span></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============ 关于 ============ -->
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="wrap about-grid">
+        <div class="section-head reveal">
+          <p class="section-kicker"><span class="kicker-num">01</span> 关于我</p>
+          <h2 class="section-title" id="about-title">先看清，<br>再动手。</h2>
+          <p class="section-sub">比起堆功能，我更在意一个工具是否讲清楚它在做什么。</p>
+        </div>
+
+        <div class="about-body">
+          <div class="prose reveal">
+            <p>
+              我是 <strong>cjt-kg</strong>，一名喜欢把日常小麻烦做成工具的开发者。
+              比起功能列表有多长，我更在意一个工具是否说得清自己在做什么、会不会动到不该动的东西。
+            </p>
+            <p>
+              <strong>DiskClean</strong> 就是按这个想法做的：扫描永远是只读的，每一项都会用大白话解释是什么、是否安全，
+              只有你勾选并确认之后才会清理；文档、桌面、图片这些个人文件夹永远受保护。
+            </p>
+            <p>
+              写代码之外，我也愿意把 README、测试和界面截图当成作品的一部分 —— 一个项目应该让人敢用，也让人看得懂。
+            </p>
+          </div>
+
+          <ul class="principles reveal" aria-label="我在意的事">
+            <li class="principle">
+              <span class="principle-num" aria-hidden="true">01</span>
+              <div>
+                <h3>讲清楚，再动手</h3>
+                <p>好工具应该先解释自己，再请求你的许可。</p>
+              </div>
+            </li>
+            <li class="principle">
+              <span class="principle-num" aria-hidden="true">02</span>
+              <div>
+                <h3>默认是安全的</h3>
+                <p>不联网、无遥测、不强制删除；拿不准的选项默认不勾选。</p>
+              </div>
+            </li>
+            <li class="principle">
+              <span class="principle-num" aria-hidden="true">03</span>
+              <div>
+                <h3>把一件事做完整</h3>
+                <p>从核心逻辑、自动化测试，到文档和界面，都认真收尾。</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 项目 ============ -->
+    <section class="section projects" id="projects" aria-labelledby="projects-title">
+      <div class="wrap">
+        <div class="section-head section-head-row reveal">
+          <div>
+            <p class="section-kicker"><span class="kicker-num">02</span> 项目</p>
+            <h2 class="section-title" id="projects-title">最近在做的事</h2>
+          </div>
+          <p class="section-sub section-sub-right">不多，但每一个都认真做。</p>
+        </div>
+
+        <article class="feature reveal" aria-labelledby="diskclean-title">
+          <div class="gallery">
+            <figure class="gallery-main">
+              <button class="shot-btn" id="shot-open" type="button" aria-label="放大查看 DiskClean 截图">
+                <img id="shot-main" src="assets/diskclean-home.png" width="1024" height="721"
+                     alt="DiskClean 首页截图：显示 C 盘可用 29.8 GB，以及“不碰你的个人文件”“先看清，再删除”“正在用的文件会跳过”三条说明。">
+                <span class="shot-zoom" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" focusable="false"><path d="M10.5 4.5a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM15 15l4.5 4.5M10.5 8v5M8 10.5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </span>
+              </button>
+              <figcaption id="shot-caption">首页 · 一眼看清磁盘状态（演示模式截图）</figcaption>
+            </figure>
+            <div class="thumbs" role="group" aria-label="切换截图">
+              <button class="thumb is-active" type="button" data-src="assets/diskclean-home.png" data-caption="首页 · 一眼看清磁盘状态（演示模式截图）"
+                      data-alt="DiskClean 首页截图：显示 C 盘可用 29.8 GB，以及三条安全说明。" aria-pressed="true" aria-label="查看首页截图">
+                <img src="assets/diskclean-home.png" width="1024" height="721" alt="" loading="lazy">
+              </button>
+              <button class="thumb" type="button" data-src="assets/diskclean-results.png" data-caption="扫描结果 · 每项都用大白话解释"
+                      data-alt="DiskClean 扫描结果截图：按分类列出可清理的内容，并标注是否安全。" aria-pressed="false" aria-label="查看扫描结果截图">
+                <img src="assets/diskclean-results.png" width="1024" height="721" alt="" loading="lazy">
+              </button>
+              <button class="thumb" type="button" data-src="assets/diskclean-map.png" data-caption="空间地图 · 一层层点进去看谁最占地方"
+                      data-alt="DiskClean 空间地图截图：按大小排序列出磁盘上的文件夹和文件。" aria-pressed="false" aria-label="查看空间地图截图">
+                <img src="assets/diskclean-map.png" width="1024" height="721" alt="" loading="lazy">
+              </button>
+            </div>
+          </div>
+
+          <div class="feature-body">
+            <p class="pill-row">
+              <span class="pill pill-solid">精选项目</span>
+              <span class="pill">Windows 桌面应用</span>
+            </p>
+            <h3 class="feature-title" id="diskclean-title">DiskClean 磁盘清理</h3>
+            <p class="feature-en">DISK CLEAN · WPF / .NET 9</p>
+            <p class="feature-desc">
+              一个 Windows 桌面磁盘清理工具。先用<strong>只读扫描</strong>找出缓存、临时文件和更新残留，
+              用大白话告诉你每一项是什么、为什么在那儿、是否安全；再由你勾选并确认后才删除。
+              内置的<strong>空间地图</strong>可以一层层点进文件夹，看看到底是谁占着磁盘。
+            </p>
+            <ul class="feature-points">
+              <li>扫描只读，点「清理所选」并确认后才删除</li>
+              <li>文档、桌面、图片等个人文件夹硬性保护</li>
+              <li>不联网、无遥测、没有账号，正在用的文件直接跳过</li>
+            </ul>
+            <ul class="tech-list" aria-label="技术栈">
+              <li>C#</li>
+              <li>WPF</li>
+              <li>.NET 9</li>
+              <li>Windows</li>
+            </ul>
+            <div class="feature-actions">
+              <a class="btn btn-primary" href="https://github.com/acxcdkgj/disk_clean" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+                <span>查看源码</span>
+                <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true" focusable="false"><path d="M7 5h8v8M15 5l-9.5 9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+              <span class="star-count" title="GitHub 上的 Star 数（2026 年 12 月）">
+                <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><path d="M10 2.2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L10 14.6l-4.8 2.5.9-5.4L2.2 7.9l5.4-.8z" fill="currentColor"/></svg>
+                <span>1</span>
+                <span class="sr-only">个 Star</span>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <div class="mini-grid">
+          <article class="mini-card reveal">
+            <p class="mini-kicker"><span aria-hidden="true">◆</span> 本站</p>
+            <h3>你正在看的这个主页</h3>
+            <p>用原生 HTML、CSS 和 JavaScript 手写，没有框架、没有构建步骤；自带深浅双主题，手机和电脑都好看。</p>
+            <ul class="tech-list" aria-label="技术栈">
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>JavaScript</li>
+              <li>GitHub Pages</li>
+            </ul>
+          </article>
+          <article class="mini-card reveal">
+            <p class="mini-kicker"><span aria-hidden="true">◆</span> GitHub</p>
+            <h3>还有更多在仓库里</h3>
+            <p>练习、实验和一些还没成形的想法，都放在 GitHub 上。欢迎路过看看，或者点个 Star 鼓励一下。</p>
+            <a class="text-link" href="https://github.com/acxcdkgj?tab=repositories" target="_blank" rel="noopener noreferrer">
+              <span>浏览全部仓库</span>
+              <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true" focusable="false"><path d="M7 5h8v8M15 5l-9.5 9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 工具箱 ============ -->
+    <section class="section toolkit" id="toolkit" aria-labelledby="toolkit-title">
+      <div class="wrap">
+        <div class="section-head section-head-row reveal">
+          <div>
+            <p class="section-kicker"><span class="kicker-num">03</span> 工具箱</p>
+            <h2 class="section-title" id="toolkit-title">顺手的家伙什</h2>
+          </div>
+          <p class="section-sub section-sub-right">够用、稳定，然后把精力留给真正要解决的问题。</p>
+        </div>
+
+        <div class="stack-grid">
+          <article class="stack-card reveal">
+            <header class="stack-head">
+              <span class="stack-num" aria-hidden="true">01</span>
+              <h3>语言</h3>
+            </header>
+            <ul class="stack-list">
+              <li><span class="stack-dot" aria-hidden="true"></span><div><strong>C#</strong><small>写 DiskClean 的核心逻辑与命令行入口</small></div></li>
+              <li><span class="stack-dot" aria-hidden="true"></span><div><strong>XAML</strong><small>搭 WPF 界面、样式和弹层</small></div></li>
+              <li><span class="stack-dot" aria-hidden="true"></span><div><strong>PowerShell</strong><small>构建、发布和日常脚本</small></div></li>
+              <li><span class="stack-dot" aria-hidden="true"></span><div><strong>HTML / CSS / JavaScript</strong><small>比如你现在看到的这个主页</small></div></li>
+            </ul>
+          </article>
+
+          <article class="stack-card reveal">
+            <header class="stack-head">
+              <span class="stack-num" aria-hidden="true">02</span>
+              <h3>框架与平台</h3>
+            </header>
+            <ul class="stack-list">
+              <li><span class="stack-dot" aria-hidden="true"></span><div><strong>.NET 9</strong><small>DiskClean 的目标运行时</small></div></li>
+              <li><span class="stack-dot" aria-hidden="true"></span><div><strong>WPF</strong><small>做原生 Windows 桌面界面</small></div></li>
+              <li><span class="stack-dot" aria-hidden="true"></span><div><strong>Windows 桌面</strong><small>关注资源管理器、回收站等系统细节</small></div></li>
+              <li><span class="stack-dot" aria-hidden="true"></span><div><strong>GitHub Pages</strong><small>免费托管纯静态站点</small></div></li>
+            </ul>
+          </article>
+
+          <article class="stack-card reveal">
+            <header class="stack-head">
+              <span class="stack-num" aria-hidden="true">03</span>
+              <h3>工作方式</h3>
+            </header>
+            <ul class="stack-list">
+              <li><span class="stack-dot" aria-hidden="true"></span><div><strong>Git / GitHub</strong><small>版本管理、开源与协作</small></div></li>
+              <li><span class="stack-dot" aria-hidden="true"></span><div><strong>自动化测试</strong><small>在临时沙盒里验证保护规则与清理流程</small></div></li>
+              <li><span class="stack-dot" aria-hidden="true"></span><div><strong>演示模式</strong><small>用 <code>--demo</code> 不碰真实磁盘也能体验</small></div></li>
+              <li><span class="stack-dot" aria-hidden="true"></span><div><strong>写清楚的文档</strong><small>让 README 和界面说同一种语言</small></div></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 联系 ============ -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="contact-card reveal">
+          <div class="contact-copy">
+            <p class="section-kicker contact-kicker"><span class="kicker-num">04</span> 联系</p>
+            <h2 class="section-title" id="contact-title">想聊聊，<br>或者只是路过？</h2>
+          </div>
+          <div class="contact-body">
+            <p>
+              欢迎来 GitHub 看看我在做什么。如果发现 DiskClean 的问题，或者有想实现的小工具点子，
+              提个 Issue 是最好的方式；如果只是想说声你好，也随时欢迎。
+            </p>
+            <!-- 想把邮箱放到主页上？在上面这段后面加一行：
+                 <p><a class="text-link" href="mailto:你的邮箱">发封邮件</a></p> 即可。 -->
+            <div class="contact-actions">
+              <a class="btn btn-light" href="https://github.com/acxcdkgj" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+                <span>访问 GitHub 主页</span>
+              </a>
+              <a class="btn btn-outline-light" href="https://github.com/acxcdkgj/disk_clean/issues" target="_blank" rel="noopener noreferrer">
+                <span>给 DiskClean 提 Issue</span>
+                <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true" focusable="false"><path d="M7 5h8v8M15 5l-9.5 9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="footer-brand">
+        <span class="brand-mark brand-mark-sm" aria-hidden="true">
+          <svg viewBox="0 0 20 20" width="16" height="16" focusable="false">
+            <rect x="4" y="1" width="2.4" height="2.4" fill="currentColor"/><rect x="9" y="1" width="2.4" height="2.4" fill="currentColor"/>
+            <rect x="4" y="3.4" width="2.4" height="2.4" fill="currentColor"/><rect x="9" y="3.4" width="2.4" height="2.4" fill="currentColor"/>
+            <rect x="1.4" y="5.8" width="2.6" height="2.4" fill="currentColor"/><rect x="4" y="5.8" width="2.4" height="2.4" fill="currentColor"/>
+            <rect x="9" y="5.8" width="2.4" height="2.4" fill="currentColor"/><rect x="12" y="5.8" width="2.6" height="2.4" fill="currentColor"/>
+            <rect x="4" y="8.2" width="2.4" height="2.6" fill="currentColor"/><rect x="9" y="8.2" width="2.4" height="2.6" fill="currentColor"/>
+            <rect x="1.4" y="10.8" width="12.2" height="2.4" fill="currentColor"/><rect x="1.4" y="13.2" width="12.2" height="2.4" fill="currentColor"/>
+          </svg>
+        </span>
+        <span>© <span id="year">2026</span> cjt-kg</span>
+      </p>
+      <p class="footer-note">用 HTML / CSS / JavaScript 手写 · 托管在 GitHub Pages</p>
+      <a class="footer-top" href="#top" aria-label="回到页面顶部">
+        <span>回到顶部</span>
+        <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true" focusable="false"><path d="M10 16V5M5 10l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </footer>
+
+  <!-- 截图灯箱 -->
+  <dialog class="lightbox" id="lightbox" aria-label="查看截图大图">
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="关闭大图">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+    </button>
+    <img id="lightbox-img" src="" alt="">
+    <p class="lightbox-caption" id="lightbox-caption"></p>
+  </dialog>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

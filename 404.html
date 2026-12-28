@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>页面走丢了 · cjt-kg</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <style>
+    :root { --bg: #f5f2ec; --ink: #1d1a24; --ink-2: #494453; --accent: #6c3fd6; --on-accent: #fff; --line: #dfd8cb; }
+    :root[data-theme="dark"] { --bg: #0f0d15; --ink: #f1edf8; --ink-2: #c3bcd3; --accent: #a988ff; --on-accent: #17121f; --line: #2e283d; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 2rem 1.25rem;
+      background: var(--bg); color: var(--ink);
+      font-family: "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+      line-height: 1.7; text-align: center;
+    }
+    main { max-width: 30rem; }
+    .code {
+      font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace; font-weight: 700;
+      font-size: clamp(4rem, 16vw, 7rem); line-height: 1; letter-spacing: -0.04em; color: var(--accent);
+      margin: 0 0 0.6rem;
+    }
+    h1 { font-size: 1.45rem; margin: 0 0 0.6rem; }
+    p { margin: 0 0 1.6rem; color: var(--ink-2); }
+    a {
+      display: inline-flex; align-items: center; gap: 0.45rem; min-height: 46px; padding: 0.6rem 1.4rem;
+      border-radius: 999px; background: var(--accent); color: var(--on-accent); font-weight: 600; text-decoration: none;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+    a:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="code" aria-hidden="true">404</p>
+    <h1>这个页面走丢了</h1>
+    <p>你要找的地址不存在，可能是链接写错了，或者页面已经搬走。回主页看看吧。</p>
+    <a href="/">回到主页</a>
+  </main>
+</body>
+</html>

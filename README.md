@@ -1,0 +1,80 @@
+# cjt-kg 的个人主页
+
+这是 [acxcdkgj.github.io](https://acxcdkgj.github.io) 的源码：一个纯静态的个人主页，托管在 GitHub Pages 上。
+没有框架、没有构建步骤，浏览器打开就能看，GitHub Pages 也不需要跑任何流水线。
+
+## 文件说明
+
+```text
+index.html            主页（结构 + 全部文案）
+styles.css            样式（浅色 / 深色双主题、响应式布局、动效）
+script.js             交互（主题切换、移动菜单、打字机、截图灯箱、滚动高亮等）
+404.html              找不到页面时的提示页
+assets/
+  avatar.png          头像（来自 GitHub 账号 acxcdkgj）
+  favicon.svg         站点图标（用头像的像素图案重新绘制）
+  diskclean-*.png     DiskClean 的演示模式截图（取自 disk_clean 仓库 docs/shots）
+.nojekyll             告诉 GitHub Pages 原样发布文件，不要走 Jekyll 处理
+LICENSE               MIT 许可证
+```
+
+## 本地预览
+
+直接双击 `index.html` 即可；或者在终端里运行：
+
+```powershell
+# 任选其一
+npx serve .
+python -m http.server 8000
+```
+
+然后打开终端里提示的地址（`python` 方式为 <http://localhost:8000>）。
+
+## 发布到 GitHub Pages
+
+仓库名必须是 `<你的用户名>.github.io`，这里就是 `acxcdkgj.github.io`。
+
+**第 1 步（只需一次）**：在 GitHub 上新建一个仓库，名字填 `acxcdkgj.github.io`，可见性选 **Public**，不要勾选 “Add a README file”。如果这个仓库已经存在，直接跳到第 2 步。
+
+**第 2 步**：在项目目录里打开终端（PowerShell），运行：
+
+```powershell
+git push -u origin main
+```
+
+首次推送会弹出 Git Credential Manager 的登录窗口，按提示用浏览器登录 GitHub 授权即可。
+
+**第 3 步**：推送后在仓库的 **Settings → Pages** 里确认：
+
+- **Source** 选择 `Deploy from a branch`
+- **Branch** 选择 `main`，目录选择 `/ (root)`，点 **Save**
+
+等一两分钟，访问 <https://acxcdkgj.github.io> 即可。之后再更新，只需要 `git push`。
+
+## 以后想改内容
+
+| 想改什么 | 改哪里 |
+| --- | --- |
+| 首页大标题、自我介绍、按钮 | `index.html` 里 `<!-- 首页 -->` 那一段 |
+| 关于我、三条做事原则 | `<!-- 关于 -->` 那一段 |
+| 项目介绍、要点、技术栈 | `<!-- 项目 -->` 那一段 |
+| 技能工具箱 | `<!-- 工具箱 -->` 那一段 |
+| 联系方式和链接 | `<!-- 联系 -->` 那一段 |
+| 主题颜色、字体、间距 | `styles.css` 开头的 `:root` 变量（深色主题在 `:root[data-theme="dark"]`） |
+| 换头像 | 替换 `assets/avatar.png`（保持正方形） |
+| 换项目截图 | 替换 `assets/diskclean-*.png`，同时更新 `index.html` 里对应的 `src` / `data-src` |
+| 绑定自定义域名 | 在仓库 Settings → Pages → Custom domain 填写；建好 CNAME 解析后，把 `index.html` 里 `canonical` 和 `og:url` 的地址一起改掉 |
+
+### 在主页上公开邮箱
+
+首页和联系区目前没有直接写邮箱（避免被爬虫收集）。如果想公开，在 `index.html` 的 `contact-body` 段落里加一行：
+
+```html
+<p><a class="text-link" href="mailto:你的邮箱">发封邮件</a></p>
+```
+
+## 小提示
+
+- 页面默认跟随系统的深浅色设置，右上角按钮可以手动切换，选择会记在浏览器里。
+- 所有动效都尊重系统的「减少动态效果」设置。
+- 修改后可以先用本地预览确认效果，再提交推送。
