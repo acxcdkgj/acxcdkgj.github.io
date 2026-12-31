@@ -133,6 +133,62 @@
     sections.forEach(function (s) { spy.observe(s); });
   }
 
+  /* ---------- 4b. 文档页目录高亮 ---------- */
+  var tocLinks = $$('.toc-link[data-toc]');
+  var tocSections = [];
+  var tocSeen = {};
+  tocLinks.forEach(function (link) {
+    var id = link.getAttribute('data-toc');
+    if (tocSeen[id]) return;
+    var sec = doc.getElementById(id);
+    if (sec) { tocSeen[id] = true; tocSections.push(sec); }
+  });
+
+  function setTocActive(id) {
+    tocLinks.forEach(function (link) {
+      var on = link.getAttribute('data-toc') === id;
+      link.classList.toggle('is-active', on);
+      if (on) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+
+  if (tocLinks.length) {
+    if (tocSections.length) setTocActive(tocSections[0].id);
+
+    if ('IntersectionObserver' in window && tocSections.length) {
+      var tocVisible = {};
+      var tocSpy = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          tocVisible[entry.target.id] = entry.isIntersecting;
+        });
+        for (var i = 0; i < tocSections.length; i++) {
+          if (tocVisible[tocSections[i].id]) { setTocActive(tocSections[i].id); return; }
+        }
+        // 都不在视口带内：滑到底部时高亮最后一节，其余情况保持原状
+        var atBottom = window.innerHeight + window.scrollY >= doc.documentElement.scrollHeight - 4;
+        if (atBottom) setTocActive(tocSections[tocSections.length - 1].id);
+      }, { rootMargin: '-20% 0px -70% 0px', threshold: 0 });
+      tocSections.forEach(function (s) { tocSpy.observe(s); });
+    }
+
+    // 移动端折叠目录：点击条目后自动收起，避免占着正文位置
+    $$('.toc-mobile .toc-link').forEach(function (link) {
+      link.addEventListener('click', function () {
+        var box = link.closest && link.closest('details');
+        if (box) box.open = false;
+      });
+    });
+  }
+
+  /* ---------- 4c. 表格容器可聚焦滚动 ---------- */
+  $$('.doc-table-wrap').forEach(function (wrap) {
+    var cap = $('caption', wrap);
+    wrap.setAttribute('role', 'region');
+    wrap.setAttribute('tabindex', '0');
+    wrap.setAttribute('aria-label', cap ? cap.textContent.trim() : '数据表格');
+  });
+
   /* ---------- 5. 滚动显现 ---------- */
   var revealEls = $$('.reveal');
   if ('IntersectionObserver' in window && revealEls.length && !reduceMotion) {

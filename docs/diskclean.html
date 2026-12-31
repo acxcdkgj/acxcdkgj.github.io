@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DiskClean 使用手册 · 文档 · acxcdkgj</title>
+  <meta name="description" content="DiskClean 使用手册：下载与安装、界面导览、三步完成清理、十种清理分类、空间地图、安全设计、命令行模式、演示模式、构建测试与常见问题。">
+  <meta name="author" content="acxcdkgj">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f5f2ec">
+
+  <link rel="canonical" href="https://acxcdkgj.github.io/docs/diskclean.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="acxcdkgj">
+  <meta property="og:title" content="DiskClean 使用手册 · 文档">
+  <meta property="og:description" content="从下载安装到命令行模式，把 DiskClean 的每一项功能、每一条安全规则都讲清楚。">
+  <meta property="og:url" content="https://acxcdkgj.github.io/docs/diskclean.html">
+  <meta property="og:image" content="https://acxcdkgj.github.io/assets/diskclean-home.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DiskClean 使用手册 · 文档">
+  <meta name="twitter:description" content="从下载安装到命令行模式，把 DiskClean 的每一项功能、每一条安全规则都讲清楚。">
+  <meta name="twitter:image" content="https://acxcdkgj.github.io/assets/diskclean-home.png">
+
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/avatar.png">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="docs.css">
+
+  <!-- 在首次绘制前确定主题，避免深色模式下闪白 -->
+  <script>
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem('theme'); } catch (e) {}
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+</head>
+<body class="docs-page">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header" id="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="acxcdkgj（原 cjt-kg），返回主页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 20 20" width="20" height="20" focusable="false">
+            <rect x="4" y="1" width="2.4" height="2.4" fill="currentColor"/>
+            <rect x="9" y="1" width="2.4" height="2.4" fill="currentColor"/>
+            <rect x="4" y="3.4" width="2.4" height="2.4" fill="currentColor"/>
+            <rect x="9" y="3.4" width="2.4" height="2.4" fill="currentColor"/>
+            <rect x="1.4" y="5.8" width="2.6" height="2.4" fill="currentColor"/>
+            <rect x="4" y="5.8" width="2.4" height="2.4" fill="currentColor"/>
+            <rect x="9" y="5.8" width="2.4" height="2.4" fill="currentColor"/>
+            <rect x="12" y="5.8" width="2.6" height="2.4" fill="currentColor"/>
+            <rect x="4" y="8.2" width="2.4" height="2.6" fill="currentColor"/>
+            <rect x="9" y="8.2" width="2.4" height="2.6" fill="currentColor"/>
+            <rect x="1.4" y="10.8" width="12.2" height="2.4" fill="currentColor"/>
+            <rect x="1.4" y="13.2" width="12.2" height="2.4" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-name">acxcdkgj</span>
+        <span class="brand-alias">原 cjt-kg</span>
+        <span class="brand-path" aria-hidden="true">~/docs</span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="主导航">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="../index.html#about" data-nav="about">关于</a></li>
+          <li><a class="nav-link" href="../index.html#projects" data-nav="projects">项目</a></li>
+          <li><a class="nav-link" href="../index.html#toolkit" data-nav="toolkit">工具箱</a></li>
+          <li><a class="nav-link is-active" href="index.html" data-nav="docs" aria-current="page">文档</a></li>
+          <li><a class="nav-link" href="../index.html#contact" data-nav="contact">联系</a></li>
+        </ul>
+        <a class="nav-github" href="https://github.com/acxcdkgj" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+          <span>GitHub</span>
+        </a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="切换到深色主题">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></g></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a8.4 8.4 0 1 0 10.8 10.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="site-nav">
+          <span class="menu-bar" aria-hidden="true"></span>
+          <span class="menu-bar" aria-hidden="true"></span>
+          <span class="menu-bar" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ 文档页头 ============ -->
+    <section class="docs-hero" id="top" aria-labelledby="docs-title">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="面包屑">
+          <a href="../index.html">主页</a>
+          <span aria-hidden="true">/</span>
+          <a href="index.html">文档</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">DiskClean 使用手册</span>
+        </nav>
+        <p class="docs-kicker">文档 <span aria-hidden="true">/</span> 使用手册</p>
+        <h1 class="docs-title" id="docs-title">DiskClean 使用手册</h1>
+        <p class="docs-lead">
+          从下载安装到日常清理、空间地图和命令行，这份手册把 DiskClean 的每一项功能、每一条安全规则和每一个选项都讲清楚。
+          第一次使用，建议先读「三步完成清理」和「安全设计」两节。
+        </p>
+        <ul class="docs-meta" aria-label="手册信息">
+          <li><span>适用版本</span><strong>rc-0.1.0</strong></li>
+          <li><span>系统要求</span><strong>Windows 10 / 11（x64）</strong></li>
+          <li><span>运行时</span><strong>.NET 9 桌面运行时</strong></li>
+          <li><span>最后更新</span><strong>2026-12-31</strong></li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="wrap docs-layout">
+      <!-- ============ 侧边目录 ============ -->
+      <aside class="docs-sidebar" aria-label="手册目录">
+        <details class="toc-mobile">
+          <summary>
+            <span>本页目录</span>
+            <span class="toc-mobile-count">12 节</span>
+          </summary>
+          <ol class="toc-list">
+            <li><a class="toc-link" data-toc="overview" href="#overview"><span class="toc-num">01</span>这是什么</a></li>
+            <li><a class="toc-link" data-toc="download" href="#download"><span class="toc-num">02</span>获取与安装</a></li>
+            <li><a class="toc-link" data-toc="tour" href="#tour"><span class="toc-num">03</span>界面导览</a></li>
+            <li><a class="toc-link" data-toc="steps" href="#steps"><span class="toc-num">04</span>三步完成清理</a></li>
+            <li><a class="toc-link" data-toc="categories" href="#categories"><span class="toc-num">05</span>清理分类详解</a></li>
+            <li><a class="toc-link" data-toc="space-map" href="#space-map"><span class="toc-num">06</span>空间地图</a></li>
+            <li><a class="toc-link" data-toc="safety" href="#safety"><span class="toc-num">07</span>安全设计</a></li>
+            <li><a class="toc-link" data-toc="cli" href="#cli"><span class="toc-num">08</span>命令行模式</a></li>
+            <li><a class="toc-link" data-toc="demo" href="#demo"><span class="toc-num">09</span>演示模式</a></li>
+            <li><a class="toc-link" data-toc="build" href="#build"><span class="toc-num">10</span>构建与测试</a></li>
+            <li><a class="toc-link" data-toc="faq" href="#faq"><span class="toc-num">11</span>常见问题</a></li>
+            <li><a class="toc-link" data-toc="license" href="#license"><span class="toc-num">12</span>许可与致谢</a></li>
+          </ol>
+        </details>
+
+        <nav class="toc" aria-label="目录">
+          <p class="toc-title">手册目录</p>
+          <ol class="toc-list">
+            <li><a class="toc-link" data-toc="overview" href="#overview"><span class="toc-num">01</span>这是什么</a></li>
+            <li><a class="toc-link" data-toc="download" href="#download"><span class="toc-num">02</span>获取与安装</a></li>
+            <li><a class="toc-link" data-toc="tour" href="#tour"><span class="toc-num">03</span>界面导览</a></li>
+            <li><a class="toc-link" data-toc="steps" href="#steps"><span class="toc-num">04</span>三步完成清理</a></li>
+            <li><a class="toc-link" data-toc="categories" href="#categories"><span class="toc-num">05</span>清理分类详解</a></li>
+            <li><a class="toc-link" data-toc="space-map" href="#space-map"><span class="toc-num">06</span>空间地图</a></li>
+            <li><a class="toc-link" data-toc="safety" href="#safety"><span class="toc-num">07</span>安全设计</a></li>
+            <li><a class="toc-link" data-toc="cli" href="#cli"><span class="toc-num">08</span>命令行模式</a></li>
+            <li><a class="toc-link" data-toc="demo" href="#demo"><span class="toc-num">09</span>演示模式</a></li>
+            <li><a class="toc-link" data-toc="build" href="#build"><span class="toc-num">10</span>构建与测试</a></li>
+            <li><a class="toc-link" data-toc="faq" href="#faq"><span class="toc-num">11</span>常见问题</a></li>
+            <li><a class="toc-link" data-toc="license" href="#license"><span class="toc-num">12</span>许可与致谢</a></li>
+          </ol>
+          <p class="toc-foot">
+            <a href="https://github.com/acxcdkgj/disk_clean" target="_blank" rel="noopener noreferrer">disk_clean 仓库 ↗</a>
+          </p>
+        </nav>
+      </aside>
+
+      <!-- ============ 手册正文 ============ -->
+      <article class="docs-article">
+
+        <!-- 01 -->
+        <section class="doc-section" id="overview" aria-labelledby="h-overview">
+          <p class="doc-num"><span>01</span> 简介</p>
+          <h2 class="doc-h2" id="h-overview">这是什么</h2>
+          <p class="doc-lead">
+            DiskClean 是一个 Windows 桌面磁盘清理工具，用 C# 和 WPF 编写，运行在 .NET 9 上。
+            它要解决的问题很具体：C 盘快满了，但你不知道空间被谁占了，也不知道删了会不会出事。
+          </p>
+          <p>
+            它的做法分三步：先用<strong>只读扫描</strong>找出常见的缓存、临时文件和更新残留；
+            再用大白话告诉你每一项<strong>是什么、为什么在那儿、删除是否安全</strong>；
+            最后由你自己勾选，并在确认框里确认之后才会删除。
+            界面上还有一个<strong>空间地图</strong>，可以一层层点进文件夹，看看到底是谁占着磁盘。
+          </p>
+          <p>
+            一句话概括它的原则：<strong>先看清，再动手。</strong>没有网络请求，没有遥测，没有账号；拿不准的东西宁可不删。
+          </p>
+          <figure class="doc-figure">
+            <img src="../assets/diskclean-home.png" width="1024" height="721" loading="lazy"
+                 alt="DiskClean 首页截图：显示 C 盘可用 29.8 GB（已用 169.2 GB，共 199 GB），下面是“不碰你的个人文件”“先看清，再删除”“正在用的文件会跳过”三张说明卡片。">
+            <figcaption>图 1 · 首页：打开 DiskClean 第一眼看到的是磁盘状态和三条安全承诺（图中为演示模式）。</figcaption>
+          </figure>
+        </section>
+
+        <!-- 02 -->
+        <section class="doc-section" id="download" aria-labelledby="h-download">
+          <p class="doc-num"><span>02</span> 开始使用</p>
+          <h2 class="doc-h2" id="h-download">获取与安装</h2>
+          <p class="doc-lead">DiskClean 是免安装的单文件程序：下载、装好运行时，双击就能用。</p>
+
+          <h3 class="doc-h3">下载发行版（推荐）</h3>
+          <p>
+            到 <a class="doc-link" href="https://github.com/acxcdkgj/disk_clean/releases" target="_blank" rel="noopener noreferrer">disk_clean 的 Releases 页面</a> 下载最新版本。
+            目前的发行版是 <strong>rc-0.1.0</strong>（发行标签「大更新」），附件只有一个 <code>DiskClean.exe</code>，约 330 KB。
+          </p>
+          <ul class="doc-list">
+            <li><strong>免安装</strong>：把 <code>DiskClean.exe</code> 放到任意文件夹，双击运行即可。</li>
+            <li><strong>需要 .NET 9 桌面运行时</strong>：发行包是依赖框架的单文件版本，第一次运行前请先安装 <a class="doc-link" href="https://dotnet.microsoft.com/download/dotnet/9.0" target="_blank" rel="noopener noreferrer">.NET 9 桌面运行时</a>（Desktop Runtime，x64）。</li>
+            <li><strong>管理员权限可选</strong>：普通权限就能完成大部分清理；想清理 Windows 更新残留更彻底，可以右键「以管理员身份运行」。程序启动时不会主动申请管理员权限。</li>
+          </ul>
+
+          <div class="doc-callout is-tip" role="note">
+            <p class="doc-callout-title">先试试，再真删</p>
+            <p>第一次使用，或者只想看看界面，可以用 <code>DiskClean.exe --demo</code> 启动演示模式：所有数字、扫描结果和清理动作都是模拟的，不会读写真实磁盘。<a class="doc-link" href="#demo">了解演示模式</a></p>
+          </div>
+
+          <h3 class="doc-h3">从源码构建</h3>
+          <p>需要 .NET 9 SDK（Windows）。在仓库根目录的 PowerShell 里执行：</p>
+          <pre class="doc-code" tabindex="0"><code>dotnet publish src/DiskClean.App/DiskClean.App.csproj -c Release `
+  -r win-x64 --self-contained false -p:PublishSingleFile=true -o dist</code></pre>
+          <p>
+            也可以直接编译后运行：<code>dotnet build DiskClean.sln -c Release</code>，
+            编好的程序在 <code>src\DiskClean.App\bin\Release\net9.0-windows\DiskClean.exe</code>。
+          </p>
+
+          <div class="doc-table-wrap">
+            <table class="doc-table">
+              <caption>运行环境一览</caption>
+              <thead>
+                <tr><th scope="col">项目</th><th scope="col">要求</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">操作系统</th><td>Windows 10 / 11（x64）</td></tr>
+                <tr><th scope="row">运行时（发行版）</th><td>.NET 9 桌面运行时（Desktop Runtime）</td></tr>
+                <tr><th scope="row">SDK（源码构建）</th><td>.NET 9 SDK</td></tr>
+                <tr><th scope="row">安装方式</th><td>免安装，双击 <code>DiskClean.exe</code> 即可</td></tr>
+                <tr><th scope="row">管理员权限</th><td>可选，清理 Windows 更新残留时更彻底</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 03 -->
+        <section class="doc-section" id="tour" aria-labelledby="h-tour">
+          <p class="doc-num"><span>03</span> 认识界面</p>
+          <h2 class="doc-h2" id="h-tour">界面导览</h2>
+          <p class="doc-lead">
+            主窗口顶部只有两个页面：「清理」和「空间地图」。启动后默认进入清理页；
+            演示模式下，标题旁会出现「演示模式 · 不会动真实文件」的黄色标签。
+          </p>
+          <div class="doc-cards">
+            <div class="doc-card">
+              <span class="doc-card-icon" aria-hidden="true">01</span>
+              <h3>清理页</h3>
+              <p>还没扫描时，这里显示磁盘可用空间和三条安全承诺；扫描完成后，变成按分类排列的结果列表。每个分类一行：左边是勾选框和图标，中间是分类名、「安全」或「由你决定」标签和一句大白话说明，右边是能释放的大小和项目数。</p>
+            </div>
+            <div class="doc-card">
+              <span class="doc-card-icon" aria-hidden="true">02</span>
+              <h3>空间地图</h3>
+              <p>选一个盘，按文件夹和文件大小排序列出占用情况，点文件夹可以一层层往下钻。只统计真实文件，不跟随链接，全程只读。</p>
+            </div>
+            <div class="doc-card">
+              <span class="doc-card-icon" aria-hidden="true">03</span>
+              <h3>弹层</h3>
+              <p>扫描、确认和完成都以弹层呈现。确认框会把「安全项会永久删除、由你决定的项目会放进回收站、Windows.old 交给系统设置」逐条讲清楚，再让你决定。</p>
+            </div>
+          </div>
+          <figure class="doc-figure">
+            <img src="../assets/diskclean-results.png" width="1024" height="721" loading="lazy"
+                 alt="DiskClean 扫描结果截图：顶部写着“发现 49.4 GB 可以清理”，下方按分类列出回收站、临时文件、崩溃转储与错误报告、浏览器缓存等，每项带“安全”标签和大小，底部显示“已选择 15.8 GB”。">
+            <figcaption>图 2 · 扫描结果：每个分类都注明是否安全、能释放多少空间；底部固定显示已选中的大小和「重新扫描」「清理所选」按钮。</figcaption>
+          </figure>
+        </section>
+
+        <!-- 04 -->
+        <section class="doc-section" id="steps" aria-labelledby="h-steps">
+          <p class="doc-num"><span>04</span> 日常使用</p>
+          <h2 class="doc-h2" id="h-steps">三步完成一次清理</h2>
+          <ol class="doc-steps">
+            <li>
+              <h3>打开并扫描</h3>
+              <p>双击 <code>DiskClean.exe</code>（想清理 Windows 更新残留更彻底，就右键「以管理员身份运行」），在清理页点「开始扫描」。首次启动时系统扫描可能稍慢，完整扫描大约需要 30 秒。扫描全程只读，不会删除任何东西。</p>
+            </li>
+            <li>
+              <h3>逐项查看，按需勾选</h3>
+              <p>扫描完成后，每个分类都会写明它是什么、删了会怎样。<span class="badge badge-safe">安全</span> 项默认已勾选；<span class="badge badge-choice">由你决定</span> 项默认不勾选，勾选后还会再确认一次。想先看看具体是哪些文件，可以点开分类里的「查看 N 项明细」。</p>
+            </li>
+            <li>
+              <h3>确认，然后清理</h3>
+              <p>点右下角的「清理所选」，确认框会把即将发生的事再讲一遍：</p>
+              <ul class="doc-list">
+                <li><strong>安全项</strong>：永久删除缓存和临时文件；</li>
+                <li><strong>由你决定的项目</strong>：放进回收站，需要时可以还原；</li>
+                <li><strong>Windows.old</strong>：不会直接删除，而是打开 Windows 存储设置，由你手动清理。</li>
+              </ul>
+              <p>勾选了会放进回收站的项目时，确认框标题是「确认放进回收站」，主按钮是「放进回收站并清理」；不想继续就点「再想想」。完成后会显示释放了多少空间、处理了多少个文件，可以「返回首页」或「再扫一次」。</p>
+            </li>
+          </ol>
+          <div class="doc-figrow">
+            <figure class="doc-figure">
+              <img src="../assets/diskclean-confirm.png" width="1024" height="721" loading="lazy"
+                   alt="DiskClean 确认对话框截图：标题为“确认放进回收站”，列出安全项 28 项（19.2 GB）永久删除、由你决定的 5 项（11.5 GB）放进回收站、Windows.old 打开系统存储设置，下方有“再想想”和“放进回收站并清理”两个按钮。">
+              <figcaption>图 3 · 确认框：把分类、大小和最终去向一次列清。</figcaption>
+            </figure>
+            <figure class="doc-figure">
+              <img src="../assets/diskclean-done.png" width="1024" height="721" loading="lazy"
+                   alt="DiskClean 演示完成页截图：写着“演示完成（没有删除任何真实文件）”“释放了 15.8 GB”“永久删除：15.8 GB”“共处理 21,421 个文件”，以及“返回首页”“再扫一次”两个按钮。">
+              <figcaption>图 4 · 完成页：演示模式下会明确标注「没有删除任何真实文件」。</figcaption>
+            </figure>
+          </div>
+          <div class="doc-callout is-warn" role="note">
+            <p class="doc-callout-title">同时勾选「清空回收站」时</p>
+            <p>旧的回收站内容会先被清空，本次放进回收站的文件随后才放进去，所以会保留下来。确认框里也会写明这条提醒。</p>
+          </div>
+        </section>
+
+        <!-- 05 -->
+        <section class="doc-section" id="categories" aria-labelledby="h-categories">
+          <p class="doc-num"><span>05</span> 分类说明</p>
+          <h2 class="doc-h2" id="h-categories">清理分类详解</h2>
+          <p class="doc-lead">DiskClean 一共会扫描十类内容。每一类都标明了默认是否勾选，以及清理时会发生什么。</p>
+          <p class="badge-legend">
+            <span class="badge badge-safe">安全</span> 默认勾选，确认后永久删除
+            <span class="badge-legend-sep" aria-hidden="true">·</span>
+            <span class="badge badge-choice">由你决定</span> 默认不勾选，勾选后需再次确认，默认先放进回收站
+          </p>
+          <div class="doc-table-wrap">
+            <table class="doc-table doc-table-cats">
+              <caption>十种清理分类</caption>
+              <thead>
+                <tr>
+                  <th scope="col">分类</th>
+                  <th scope="col">会清理什么</th>
+                  <th scope="col">默认</th>
+                  <th scope="col">提示</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">回收站</th>
+                  <td>清空回收站里已经删掉、还占着磁盘的文件。</td>
+                  <td><span class="badge badge-safe">安全</span></td>
+                  <td>清空后无法还原。</td>
+                </tr>
+                <tr>
+                  <th scope="row">临时文件</th>
+                  <td>用户临时目录、Windows 临时目录里超过一天的残留文件。</td>
+                  <td><span class="badge badge-safe">安全</span></td>
+                  <td>正在被程序使用的文件会自动跳过。</td>
+                </tr>
+                <tr>
+                  <th scope="row">崩溃转储与错误报告</th>
+                  <td>应用崩溃转储、Windows 错误报告、内核转储。</td>
+                  <td><span class="badge badge-safe">安全</span></td>
+                  <td>程序崩溃后留下的，删掉不影响任何已安装的程序。</td>
+                </tr>
+                <tr>
+                  <th scope="row">浏览器缓存</th>
+                  <td>Chrome、Edge、Brave、Vivaldi、Opera、Firefox 的网页、代码、GPU 和 Service Worker 缓存。</td>
+                  <td><span class="badge badge-safe">安全</span></td>
+                  <td>不动书签、密码、历史记录和登录状态。</td>
+                </tr>
+                <tr>
+                  <th scope="row">应用与游戏启动器缓存</th>
+                  <td>Discord、Spotify、VS Code、Slack、Teams、npm、pip、Yarn、NuGet 的缓存；Steam、Epic、战网、EA app、Ubisoft Connect、Riot Client、GOG Galaxy 启动器的缓存。</td>
+                  <td><span class="badge badge-safe">安全</span></td>
+                  <td>删掉后相关应用第一次启动可能稍慢。</td>
+                </tr>
+                <tr>
+                  <th scope="row">显卡着色器缓存</th>
+                  <td>NVIDIA、AMD、Intel、DirectX 和 Steam 各游戏库的着色器缓存。</td>
+                  <td><span class="badge badge-safe">安全</span><span class="badge-note">默认不勾选</span></td>
+                  <td>删掉后第一次进游戏会稍慢一点。</td>
+                </tr>
+                <tr>
+                  <th scope="row">Windows 更新残留</th>
+                  <td>已安装更新的下载包和传递优化缓存。</td>
+                  <td><span class="badge badge-safe">安全</span></td>
+                  <td>需要管理员权限；没有权限时无法访问的部分会自动跳过。</td>
+                </tr>
+                <tr>
+                  <th scope="row">旧安装包</th>
+                  <td>下载文件夹里超过 14 天的 exe、msi、msix、appx、iso 等安装程序。</td>
+                  <td><span class="badge badge-choice">由你决定</span></td>
+                  <td>默认放进回收站。</td>
+                </tr>
+                <tr>
+                  <th scope="row">久未改动的大文件</th>
+                  <td>下载文件夹里 100 MB 以上、超过 60 天没动过的文件。</td>
+                  <td><span class="badge badge-choice">由你决定</span></td>
+                  <td>默认放进回收站。</td>
+                </tr>
+                <tr>
+                  <th scope="row">Windows.old</th>
+                  <td>系统升级留下的旧版 Windows。</td>
+                  <td><span class="badge badge-choice">由你决定</span></td>
+                  <td>不直接删除：会打开 Windows 存储设置，由你手动清理。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="doc-callout is-tip" role="note">
+            <p class="doc-callout-title">为什么着色器缓存是「安全」却默认不勾选？</p>
+            <p>它删掉不会弄坏任何东西，但第一次进游戏要重新编译着色器，会慢一点。这类「删了没坏处、但你可能更想留着」的内容，DiskClean 选择默认不勾，把决定权留给你。</p>
+          </div>
+        </section>
+
+        <!-- 06 -->
+        <section class="doc-section" id="space-map" aria-labelledby="h-space-map">
+          <p class="doc-num"><span>06</span> 空间地图</p>
+          <h2 class="doc-h2" id="h-space-map">看看空间到底被谁占了</h2>
+          <p class="doc-lead">清理解决的是「已知的垃圾」，空间地图回答的是另一个问题：剩下的空间里，到底是谁最大。</p>
+          <p>切到顶部的「空间地图」，选一个盘，它会按文件夹和文件大小排序列出占用情况；点文件夹可以继续往下钻，直到找到具体的大文件。整个过程只读，不会删除或移动任何东西。</p>
+          <ul class="doc-list">
+            <li><strong>只统计真实文件</strong>：大小按真实文件计算，不跟随目录联接或符号链接，避免把同一个文件重复算进去。</li>
+            <li><strong>一层层钻取</strong>：先看顶层文件夹谁最大，再点进去看下一层，逐级缩小范围；用顶部的返回按钮或路径可以回到上一层。</li>
+            <li><strong>右侧列出最大的文件</strong>：除了文件夹，还会单独列出当前目录里最大的几个文件，找「罪魁祸首」更快。</li>
+            <li><strong>只读</strong>：空间地图不会修改磁盘内容。</li>
+          </ul>
+          <figure class="doc-figure">
+            <img src="../assets/diskclean-map.png" width="1024" height="721" loading="lazy"
+                 alt="DiskClean 空间地图截图：顶部是磁盘选择和路径 C:\，标题“169.1 GB 在这里”；左侧“文件夹（点击进入）”按大小列出 Users 70 GB、Program Files 30 GB、Windows 26 GB、Games 12 GB、ProgramData 2.3 GB；右侧“最大的文件”列出 pagefile.sys 16 GB、hiberfil.sys 12.6 GB、swapfile.sys 256 MB。">
+            <figcaption>图 5 · 空间地图：左边是文件夹占用排行，右边是当前目录里最大的文件（图中为演示模式）。</figcaption>
+          </figure>
+        </section>
+
+        <!-- 07 -->
+        <section class="doc-section" id="safety" aria-labelledby="h-safety">
+          <p class="doc-num"><span>07</span> 安全设计</p>
+          <h2 class="doc-h2" id="h-safety">不经过你确认，什么都不会动</h2>
+          <p class="doc-lead">DiskClean 的所有删除动作都围绕一条原则：不经过你确认，什么都不会动；拿不准的，宁可不删。</p>
+          <div class="doc-safety">
+            <div class="doc-safety-item">
+              <h3>扫描全程只读</h3>
+              <p>只有点「清理所选」并在确认框里确认之后才会删除；扫描、看明细、打开空间地图都不会改动磁盘。</p>
+            </div>
+            <div class="doc-safety-item">
+              <h3>个人文件夹被硬性保护</h3>
+              <p>文档、桌面、图片、视频、音乐、收藏夹、OneDrive、用户目录、下载文件夹（作为文件夹）、Windows、Program Files、ProgramData 永远不能被当作清理目标。下载文件夹里只可能删除你<strong>明确勾选</strong>的单个文件，且默认放进回收站。规则集中在 <code>Guard</code>，扫描和清理前都会检查。</p>
+            </div>
+            <div class="doc-safety-item">
+              <h3>不跟随链接</h3>
+              <p>路径中只要有目录联接（junction）或符号链接，这条路径就会被拒绝；扫描时也从不进入链接或 <code>.net</code> 运行时解包目录。</p>
+            </div>
+            <div class="doc-safety-item">
+              <h3>正在使用的文件直接跳过</h3>
+              <p>被程序占用的文件会被跳过，从不强制删除。</p>
+            </div>
+            <div class="doc-safety-item">
+              <h3>「由你决定」的默认不勾选</h3>
+              <p>勾选后还要再确认一次；默认先放进回收站，可以还原。只有你显式要求（命令行 <code>--permanent</code>）时才会永久删除。</p>
+            </div>
+            <div class="doc-safety-item">
+              <h3>不联网、无遥测、无账号</h3>
+              <p>程序不发起任何网络请求。如果崩溃，错误只会写到本机的 <code>%LOCALAPPDATA%\DiskClean\crash.log</code>，不会发送到任何地方。</p>
+            </div>
+            <div class="doc-safety-item">
+              <h3>演示模式不读真实磁盘</h3>
+              <p><code>--demo</code> 下的首页数字、扫描结果、空间地图全部是示例数据，清理也是模拟的。</p>
+            </div>
+            <div class="doc-safety-item">
+              <h3>Windows.old 交给系统</h3>
+              <p>旧版 Windows 不直接删除，而是打开 Windows 存储设置，由你手动清理。</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 08 -->
+        <section class="doc-section" id="cli" aria-labelledby="h-cli">
+          <p class="doc-num"><span>08</span> 进阶用法</p>
+          <h2 class="doc-h2" id="h-cli">命令行模式</h2>
+          <p class="doc-lead">除了图形界面，DiskClean 也可以从脚本或计划任务里运行：先只读扫描留档，确认后再清理。</p>
+
+          <div class="doc-table-wrap">
+            <table class="doc-table">
+              <caption>子命令</caption>
+              <thead>
+                <tr><th scope="col">命令</th><th scope="col">作用</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>DiskClean.exe --scan-report &lt;文件&gt;</code></td>
+                  <td>只读扫描并写出文本报告，不删除任何东西。可搭配 <code>--categories</code> 只扫描部分分类。</td>
+                </tr>
+                <tr>
+                  <td><code>DiskClean.exe --clean &lt;分类&gt; --yes</code></td>
+                  <td>清理指定内容。不加 <code>--yes</code> 时只列出将要清理的项，并以退出码 2 结束，不会删除。</td>
+                </tr>
+                <tr>
+                  <td><code>DiskClean.exe --space &lt;目录&gt;</code></td>
+                  <td>以文本列出该目录里最占空间的内容，只读。</td>
+                </tr>
+                <tr>
+                  <td><code>DiskClean.exe --demo ...</code></td>
+                  <td>以上命令加上 <code>--demo</code> 时使用演示数据，不读写真实磁盘。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="doc-h3">「分类」怎么写</h3>
+          <p><code>--clean</code> 和 <code>--categories</code> 都接受下面这些写法：</p>
+          <ul class="tag-list" aria-label="分类 id">
+            <li><code>all</code><span>全部分类</span></li>
+            <li><code>safe</code><span>只包含默认勾选的安全项</span></li>
+            <li><code>recycle</code><span>回收站</span></li>
+            <li><code>temp</code><span>临时文件</span></li>
+            <li><code>crash</code><span>崩溃转储与错误报告</span></li>
+            <li><code>browser</code><span>浏览器缓存</span></li>
+            <li><code>apps</code><span>应用与游戏启动器缓存</span></li>
+            <li><code>shaders</code><span>显卡着色器缓存</span></li>
+            <li><code>windows</code><span>Windows 更新残留</span></li>
+            <li><code>installers</code><span>旧安装包</span></li>
+            <li><code>downloads</code><span>久未改动的大文件</span></li>
+          </ul>
+          <p>多个分类用英文逗号分隔，例如 <code>temp,browser</code>。</p>
+
+          <h3 class="doc-h3">其他选项</h3>
+          <div class="doc-table-wrap">
+            <table class="doc-table">
+              <caption>选项</caption>
+              <thead>
+                <tr><th scope="col">选项</th><th scope="col">说明</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>--categories a,b</code></td><td>和 <code>--scan-report</code> 搭配，只扫描指定分类。</td></tr>
+                <tr><td><code>--permanent</code></td><td><code>--clean</code> 时把「由你决定」的文件改为永久删除（默认是放进回收站）。</td></tr>
+                <tr><td><code>--report &lt;文件&gt;</code></td><td>把清理结果写成文本。</td></tr>
+                <tr><td><code>--demo</code></td><td>使用演示数据，不读写真实磁盘。</td></tr>
+                <tr><td><code>--help</code> / <code>--version</code></td><td>查看帮助 / 版本号。</td></tr>
+                <tr><td><code>--shots &lt;目录&gt;</code></td><td>开发用：用演示数据把每个界面导出成 PNG；加 <code>--live</code> 会对真实磁盘做一次只读扫描并导出首页和结果页（同样不删除任何东西）。</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="doc-h3">退出码</h3>
+          <div class="doc-table-wrap">
+            <table class="doc-table doc-table-compact">
+              <caption>退出码含义</caption>
+              <thead>
+                <tr><th scope="col">退出码</th><th scope="col">含义</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>0</code></td><td>成功</td></tr>
+                <tr><td><code>1</code></td><td>出错</td></tr>
+                <tr><td><code>2</code></td><td>参数不对，或没有确认（例如 <code>--clean</code> 没加 <code>--yes</code>）</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="doc-h3">示例</h3>
+          <pre class="doc-code" tabindex="0"><code># 先只读扫描，把报告写到桌面（什么都不会删）
+DiskClean.exe --scan-report "$env:USERPROFILE\Desktop\disk-report.txt"
+
+# 只清理默认勾选的安全项；不加 --yes 时只列出清单，不会删除
+DiskClean.exe --clean safe --yes
+
+# 只清理临时文件和浏览器缓存，并把结果写成文本
+DiskClean.exe --clean temp,browser --yes --report clean-log.txt
+
+# 看看下载文件夹里谁最占地方（只读）
+DiskClean.exe --space "$env:USERPROFILE\Downloads"
+
+# 用演示数据把清理命令试一遍，不读写真实磁盘
+DiskClean.exe --clean all --yes --demo</code></pre>
+        </section>
+
+        <!-- 09 -->
+        <section class="doc-section" id="demo" aria-labelledby="h-demo">
+          <p class="doc-num"><span>09</span> 放心体验</p>
+          <h2 class="doc-h2" id="h-demo">演示模式</h2>
+          <p class="doc-lead">想先看看 DiskClean 长什么样、会怎么操作，又不想动真实磁盘？用演示模式。</p>
+          <pre class="doc-code" tabindex="0"><code>DiskClean.exe --demo</code></pre>
+          <p>加上 <code>--demo</code> 之后：</p>
+          <ul class="doc-list">
+            <li>首页数字、扫描结果和空间地图<strong>全部是示例数据</strong>，不会读取真实磁盘；</li>
+            <li>清理动作也是<strong>模拟</strong>的，完成页会明确写着「演示完成（没有删除任何真实文件）」；</li>
+            <li>窗口标题旁会出现「演示模式 · 不会动真实文件」的黄色标签，提醒你当前不在真实模式；</li>
+            <li>命令行子命令同样支持 <code>--demo</code>，例如 <code>DiskClean.exe --scan-report report.txt --demo</code>。</li>
+          </ul>
+          <p>本手册里的截图全部来自演示模式。</p>
+        </section>
+
+        <!-- 10 -->
+        <section class="doc-section" id="build" aria-labelledby="h-build">
+          <p class="doc-num"><span>10</span> 开发者</p>
+          <h2 class="doc-h2" id="h-build">构建与测试</h2>
+          <p class="doc-lead">需要 .NET 9 SDK（Windows）。在仓库根目录执行：</p>
+          <pre class="doc-code" tabindex="0"><code>dotnet build DiskClean.sln -c Release
+dotnet test tests/DiskClean.Tests/DiskClean.Tests.csproj</code></pre>
+          <p>
+            测试全部在临时沙盒目录里进行：测试代码会自己造一份假的用户目录、Windows 目录和 ProgramData，<strong>不会碰真实用户文件</strong>。
+            rc-0.1.0 的 53 个自动化测试覆盖了：保护规则、只读测量、按年龄删除、目录联接跳过、占用文件跳过、回收站优先清空、重复确认保护、「由你决定」项进回收站/永久删除、空间地图、路径定义、偏好设置和报告输出。
+          </p>
+          <div class="doc-table-wrap">
+            <table class="doc-table">
+              <caption>源码目录结构（简化）</caption>
+              <thead>
+                <tr><th scope="col">路径</th><th scope="col">内容</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>src/DiskClean.Core/</code></td><td>与界面无关的核心逻辑：<code>Guard.cs</code>（受保护路径规则）、<code>SafeFs.cs</code>（带护栏的测量与删除）、<code>Scanner.cs</code>（只读扫描）、<code>Cleaner.cs</code>（按选择清理）、<code>SpaceScanner.cs</code>（空间地图）等，可单独测试。</td></tr>
+                <tr><td><code>src/DiskClean.App/</code></td><td>WPF 界面与命令行入口：<code>MainWindow.xaml(.cs)</code>（清理 / 空间地图两个页面和弹层）、<code>Vms.cs</code>（视图模型）、<code>App.xaml(.cs)</code>（样式、启动参数、命令行模式）。</td></tr>
+                <tr><td><code>tests/DiskClean.Tests/</code></td><td>xUnit 测试，包含自造的沙盒目录。</td></tr>
+                <tr><td><code>docs/shots/</code></td><td>截图（由 <code>--demo --shots</code> 生成）。</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 11 -->
+        <section class="doc-section" id="faq" aria-labelledby="h-faq">
+          <p class="doc-num"><span>11</span> 答疑</p>
+          <h2 class="doc-h2" id="h-faq">常见问题</h2>
+          <div class="doc-faq">
+            <details>
+              <summary>运行 DiskClean.exe 时提示缺少 .NET，怎么办？</summary>
+              <p>发行版是依赖框架的单文件程序，需要本机已安装 .NET 9 桌面运行时（Desktop Runtime，x64）。装好后再双击即可；或者安装 .NET 9 SDK 后从源码构建。</p>
+            </details>
+            <details>
+              <summary>清理掉的文件还能找回来吗？</summary>
+              <p>分情况：<span class="badge badge-safe">安全</span> 项（缓存、临时文件等）是永久删除，找不回来；<span class="badge badge-choice">由你决定</span> 的项目默认放进回收站，需要时可以还原；命令行加 <code>--permanent</code> 时改为永久删除。回收站分类本身是清空回收站，清空后无法还原。</p>
+            </details>
+            <details>
+              <summary>为什么显卡着色器缓存是安全项，却默认不勾选？</summary>
+              <p>删掉它不会弄坏任何东西，但第一次进游戏要重新编译着色器，会稍慢一点。所以 DiskClean 把它列为「安全，不勾选」，由你决定。</p>
+            </details>
+            <details>
+              <summary>清理 Windows 更新残留时，为什么有部分项目被跳过？</summary>
+              <p>这一分类需要管理员权限；没有权限时无法访问的部分会自动跳过。想清得更彻底，右键「以管理员身份运行」再试。</p>
+            </details>
+            <details>
+              <summary>第一次扫描为什么有点慢？</summary>
+              <p>首次启动时系统扫描可能较慢，完整扫描大约需要 30 秒。之后的扫描会快一些。</p>
+            </details>
+            <details>
+              <summary>DiskClean 会联网或上传数据吗？</summary>
+              <p>不会。程序不发起任何网络请求，没有遥测，也没有账号。如果崩溃，错误只会写到本机的 <code>%LOCALAPPDATA%\DiskClean\crash.log</code>，不会发送到任何地方。</p>
+            </details>
+            <details>
+              <summary>Windows.old 为什么没有被直接清理？</summary>
+              <p>DiskClean 不会直接删除旧版 Windows，而是打开 Windows 的存储设置，由你手动清理。这样更稳妥，也不会误删还在使用的回滚文件。</p>
+            </details>
+            <details>
+              <summary>这个版本有什么已知限制？</summary>
+              <p>rc-0.1.0 还没有在真实用户数据上实际执行过删除：清理逻辑只在沙盒测试和演示模式中验证过，真实磁盘上只验证了只读扫描；空间地图在真实磁盘上仅以只读方式验证；部分 Windows 本地化文本和标点仍为英文或半角。</p>
+            </details>
+          </div>
+        </section>
+
+        <!-- 12 -->
+        <section class="doc-section" id="license" aria-labelledby="h-license">
+          <p class="doc-num"><span>12</span> 许可</p>
+          <h2 class="doc-h2" id="h-license">许可与致谢</h2>
+          <p>
+            DiskClean 使用 <strong>MIT + NO CLAUDE License</strong>（MITNC-1.0，SPDX 标识符 <code>LicenseRef-MITNC-1.0</code>）：
+            这是在 MIT 基础上附加「NO CLAUDE」排除条款的源码公开许可（source-available），不是 OSI 认可的开源许可。
+            许可证原文来自 <a class="doc-link" href="https://github.com/the-shop/mitnc" target="_blank" rel="noopener noreferrer">the-shop/mitnc</a>；
+            再次分发时请保留仓库里 <code>LICENSE</code> 与 <code>NOTICE</code> 中的版权与许可信息。
+          </p>
+          <p>
+            设计上参考了 <a class="doc-link" href="https://github.com/krezio/roomy" target="_blank" rel="noopener noreferrer">krezio/roomy</a>（MIT License，Copyright (c) 2026 krezio），
+            但没有复制其源代码；界面、核心逻辑与文本均为独立实现。
+          </p>
+          <p class="doc-source">
+            本手册依据 disk_clean 仓库的 README 与 rc-0.1.0 发行说明整理，最后更新于 2026-12-31。
+            如果文档与程序实际表现不一致，以程序为准，也欢迎告诉我们。
+          </p>
+        </section>
+
+        <div class="doc-help">
+          <div>
+            <h2>没找到你要的答案？</h2>
+            <p>发现文档和程序实际表现不一致，或者有想补充的内容，欢迎到 disk_clean 仓库提 Issue。</p>
+          </div>
+          <div class="doc-help-actions">
+            <a class="btn btn-primary" href="https://github.com/acxcdkgj/disk_clean/issues" target="_blank" rel="noopener noreferrer">
+              <span>提 Issue</span>
+              <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true" focusable="false"><path d="M7 5h8v8M15 5l-9.5 9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/acxcdkgj/disk_clean/releases" target="_blank" rel="noopener noreferrer">
+              <span>下载 DiskClean</span>
+            </a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="footer-brand">
+        <a class="footer-brand-link" href="../index.html">
+          <span class="brand-mark brand-mark-sm" aria-hidden="true">
+            <svg viewBox="0 0 20 20" width="16" height="16" focusable="false">
+              <rect x="4" y="1" width="2.4" height="2.4" fill="currentColor"/><rect x="9" y="1" width="2.4" height="2.4" fill="currentColor"/>
+              <rect x="4" y="3.4" width="2.4" height="2.4" fill="currentColor"/><rect x="9" y="3.4" width="2.4" height="2.4" fill="currentColor"/>
+              <rect x="1.4" y="5.8" width="2.6" height="2.4" fill="currentColor"/><rect x="4" y="5.8" width="2.4" height="2.4" fill="currentColor"/>
+              <rect x="9" y="5.8" width="2.4" height="2.4" fill="currentColor"/><rect x="12" y="5.8" width="2.6" height="2.4" fill="currentColor"/>
+              <rect x="4" y="8.2" width="2.4" height="2.6" fill="currentColor"/><rect x="9" y="8.2" width="2.4" height="2.6" fill="currentColor"/>
+              <rect x="1.4" y="10.8" width="12.2" height="2.4" fill="currentColor"/><rect x="1.4" y="13.2" width="12.2" height="2.4" fill="currentColor"/>
+            </svg>
+          </span>
+          <span>© <span id="year">2026</span> acxcdkgj（原 cjt-kg）</span>
+        </a>
+      </p>
+      <p class="footer-note">DiskClean 使用手册 · 适用版本 rc-0.1.0</p>
+      <a class="footer-top" href="#top" aria-label="回到页面顶部">
+        <span>回到顶部</span>
+        <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true" focusable="false"><path d="M10 16V5M5 10l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </footer>
+
+  <script src="../script.js" defer></script>
+</body>
+</html>

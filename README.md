@@ -10,6 +10,10 @@ index.html            主页（结构 + 全部文案）
 styles.css            样式（浅色 / 深色双主题、响应式布局、动效）
 script.js             交互（主题切换、移动菜单、打字机、截图灯箱、滚动高亮等）
 404.html              找不到页面时的提示页
+docs/
+  index.html          文档分区首页（文档列表）
+  diskclean.html      DiskClean 使用手册（详细文档）
+  docs.css            文档页专用样式（列表页 + 手册排版）
 assets/
   avatar.png          头像（来自 GitHub 账号 acxcdkgj）
   favicon.svg         站点图标（用头像的像素图案重新绘制）
@@ -17,6 +21,22 @@ assets/
 .nojekyll             告诉 GitHub Pages 原样发布文件，不要走 Jekyll 处理
 LICENSE               MIT 许可证
 ```
+
+## 文档分区
+
+导航栏里的「文档」指向 `docs/index.html`，线上地址是 <https://acxcdkgj.github.io/docs/>。
+文档分区首页是一个文档列表；点进去是对应的文档页，目前只有一篇 **DiskClean 使用手册**（`docs/diskclean.html`）。
+
+想再加一篇文档：
+
+1. 复制 `docs/diskclean.html` 为新文件（例如 `docs/other.html`），改标题、`canonical` / `og:url` 和正文；页头页脚的相对路径保持 `../` 不变。
+2. 在 `docs/index.html` 的 `docs-index-list` 里加一个 `<li>`：
+
+   ```html
+   <li><a href="other.html"><time datetime="2027-01-01">2027-01-01</time>：文档标题</a></li>
+   ```
+
+3. 把 `docs/index.html` 页脚的「共 N 篇」改成实际篇数。
 
 ## 本地预览
 
@@ -60,6 +80,8 @@ git push -u origin main
 | 项目介绍、要点、技术栈 | `<!-- 项目 -->` 那一段 |
 | 技能工具箱 | `<!-- 工具箱 -->` 那一段 |
 | 联系方式和链接 | `<!-- 联系 -->` 那一段 |
+| 文档列表（增删文档） | `docs/index.html` 的 `docs-index-list`，以及页脚的「共 N 篇」 |
+| DiskClean 使用手册正文 | `docs/diskclean.html`（排版样式在 `docs/docs.css`） |
 | 主题颜色、字体、间距 | `styles.css` 开头的 `:root` 变量（深色主题在 `:root[data-theme="dark"]`） |
 | 换头像 | 替换 `assets/avatar.png`（保持正方形） |
 | 换项目截图 | 替换 `assets/diskclean-*.png`，同时更新 `index.html` 里对应的 `src` / `data-src` |
