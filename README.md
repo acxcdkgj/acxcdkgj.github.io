@@ -1,4 +1,4 @@
-# acxcdkgj 的个人主页
+# acxcdkgj（原 cjt-kg）的个人主页
 
 这是 [acxcdkgj.github.io](https://acxcdkgj.github.io) 的源码：一个纯静态的个人主页，托管在 GitHub Pages 上。
 没有框架、没有构建步骤，浏览器打开就能看，GitHub Pages 也不需要跑任何流水线。

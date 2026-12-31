@@ -297,7 +297,18 @@ code {
   border-radius: 8px;
   box-shadow: none;
 }
-.brand-name { font-size: 1.06rem; }
+.brand-name { font-size: 1.06rem; white-space: nowrap; }
+.brand-alias {
+  padding: 0.08rem 0.5rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
 .brand-path {
   font-family: var(--font-mono);
   font-size: 0.8rem;
@@ -426,7 +437,9 @@ code {
   border-radius: 50%;
   border: 1px solid var(--line-strong);
   background: #fbfafc;
+  flex: none;
 }
+.hero-alias { color: var(--ink-3); font-weight: 400; white-space: nowrap; }
 
 .hero-title {
   font-family: var(--font-serif);
@@ -1195,6 +1208,7 @@ code {
 @media (max-width: 380px) {
   .wrap { width: min(100% - 2rem, var(--wrap)); }
   .hero-title { font-size: 1.95rem; }
+  .brand-alias { display: none; }
 }
 
 /* ---------- 无障碍：减少动效 ---------- */
