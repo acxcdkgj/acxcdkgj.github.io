@@ -12,12 +12,10 @@
       try { t = localStorage.getItem('theme'); } catch (e) {}
       if (t !== 'light' && t !== 'dark') t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       document.documentElement.setAttribute('data-theme', t);
-      var s = /[?&]season=([a-z]+)/.exec(location.search);
-      s = s ? s[1] : '';
-      var d = new Date();
-      if (s === 'newyear' || (!s && d.getMonth() === 0 && d.getDate() === 1)) document.documentElement.setAttribute('data-season', 'newyear');
     })();
   </script>
+  <!-- 新年主题（元旦、除夕的判断和预览参数见 season.js）；404 可能出现在任意路径下，所以用根路径 -->
+  <script src="/season.js"></script>
   <style>
     :root { --bg: #f5f2ec; --ink: #1d1a24; --ink-2: #494453; --accent: #6c3fd6; --on-accent: #fff; --line: #dfd8cb; }
     :root[data-theme="dark"] { --bg: #0f0d15; --ink: #f1edf8; --ink-2: #c3bcd3; --accent: #a988ff; --on-accent: #17121f; --line: #2e283d; }

@@ -112,12 +112,12 @@ GitHub Pages 只是静态托管，自己发不了邮件，所以借这类表单�
 
 ### 新年主题
 
-每年 **1 月 1 日**（按访客本地时间）站点会自动换成红金配色的新年主题：主色变红、首页标题上方出现「🎉 20xx 新年快乐」、飘落彩纸、联系卡片变红；文档两页和 404 页也会同步换色。其他日期显示平常的紫色主题。
+每年 **1 月 1 日元旦**和**农历除夕**（按访客本地时间）站点会自动换成红金配色的新年主题：主色变红、首页标题上方出现问候标签（元旦是「🎉 20xx 新年快乐」，除夕是「🧧 除夕快乐」）、飘落彩纸、联系卡片变红；文档两页和 404 页也会同步换色。其他日期显示平常的紫色主题。
 
-- 想提前看看效果：在地址后加 `?season=newyear`，例如 `https://acxcdkgj.github.io/?season=newyear`；文档页同理。
-- 元旦当天想临时关掉：加 `?season=off`。
-- 改配色：`styles.css` 里「新年主题」那一段（`:root[data-season="newyear"]`），彩纸在 `index.html` 的 `.newyear-confetti`。
-- 检测逻辑：各页 `<head>` 里的内联脚本按 `new Date()` 判断月份为 0、日期为 1 时给 `<html>` 加上 `data-season="newyear"`；`script.js` 负责填入问候语里的年份。
+- 想提前看看效果：在地址后加 `?season=newyear`（元旦样式）或 `?season=eve`（除夕样式），例如 `https://acxcdkgj.github.io/?season=newyear`；文档页同理。
+- 当天想临时关掉：加 `?season=off`。
+- 改配色：`styles.css` 里「新年主题」那一段（`:root[data-season="newyear"]`），彩纸在 `index.html` 的 `.newyear-confetti`，问候文字在 `script.js` 第 10 节。
+- 日期判断在根目录的 `season.js`：元旦按 `new Date()` 判断月份为 0、日期为 1；除夕是农历腊月最后一天，公历日期每年不同，文件里的 `EVE` 列表列出了 2025–2060 年，以后年份查日历后按 `'年-月-日'` 补进去即可。
 
 ## 许可
 

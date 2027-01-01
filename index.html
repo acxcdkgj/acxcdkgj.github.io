@@ -37,21 +37,15 @@
       }
       document.documentElement.setAttribute('data-theme', theme);
       document.documentElement.classList.add('js');
-
-      // 每年元旦（1 月 1 日，访客本地时间）自动启用新年主题：?season=newyear 预览，?season=off 关闭
-      var seasonParam = /[?&]season=([a-z]+)/.exec(window.location.search);
-      seasonParam = seasonParam ? seasonParam[1] : '';
-      var today = new Date();
-      if (seasonParam === 'newyear' || (!seasonParam && today.getMonth() === 0 && today.getDate() === 1)) {
-        document.documentElement.setAttribute('data-season', 'newyear');
-      }
     })();
   </script>
+  <!-- 新年主题（元旦、除夕的判断和预览参数见 season.js） -->
+  <script src="season.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
 
-  <!-- 新年主题的彩纸：只在每年 1 月 1 日或地址加 ?season=newyear 时显示 -->
+  <!-- 新年主题的彩纸：只在每年元旦、除夕或地址加 ?season=newyear / ?season=eve 时显示 -->
   <div class="newyear-confetti" aria-hidden="true">
     <i style="--x:3;--d:-0.3s;--t:7.6s;--s:7px;--c:#d93a2f"></i>
     <i style="--x:8;--d:-4.1s;--t:9.2s;--s:9px;--c:#e0a33a"></i>
@@ -131,8 +125,8 @@
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <p class="newyear-greeting">
-            <span aria-hidden="true">🎉</span>
-            <span><span data-newyear-year></span> 新年快乐</span>
+            <span aria-hidden="true" data-newyear-emoji>🎉</span>
+            <span data-newyear-text><span data-newyear-year></span> 新年快乐</span>
           </p>
           <p class="hero-eyebrow">
             <img class="hero-avatar" src="assets/avatar.png" width="36" height="36" alt="">

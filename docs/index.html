@@ -38,16 +38,10 @@
       }
       document.documentElement.setAttribute('data-theme', theme);
       document.documentElement.classList.add('js');
-
-      // 每年元旦（1 月 1 日，访客本地时间）自动启用新年主题：?season=newyear 预览，?season=off 关闭
-      var seasonParam = /[?&]season=([a-z]+)/.exec(window.location.search);
-      seasonParam = seasonParam ? seasonParam[1] : '';
-      var today = new Date();
-      if (seasonParam === 'newyear' || (!seasonParam && today.getMonth() === 0 && today.getDate() === 1)) {
-        document.documentElement.setAttribute('data-season', 'newyear');
-      }
     })();
   </script>
+  <!-- 新年主题（元旦、除夕的判断和预览参数见 season.js） -->
+  <script src="../season.js"></script>
 </head>
 <body class="docs-page">
   <a class="skip-link" href="#main">跳到主要内容</a>

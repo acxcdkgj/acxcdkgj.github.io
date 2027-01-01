@@ -411,7 +411,12 @@
   var yearEl = $('#year');
   if (yearEl) yearEl.textContent = yearNow;
   if (root.getAttribute('data-season') === 'newyear') {
-    $$('[data-newyear-year]').forEach(function (el) { el.textContent = yearNow; });
+    // 除夕只换祝福语；元旦带上年份
+    var isEve = root.getAttribute('data-season-mode') === 'eve';
+    var greetingEmoji = $('[data-newyear-emoji]');
+    var greetingText = $('[data-newyear-text]');
+    if (greetingEmoji) greetingEmoji.textContent = isEve ? '🧧' : '🎉';
+    if (greetingText) greetingText.textContent = isEve ? '除夕快乐' : yearNow + ' 新年快乐';
   }
 
   /* ---------- 11. 联系表单（Web3Forms，邮箱等配置见 README） ---------- */
