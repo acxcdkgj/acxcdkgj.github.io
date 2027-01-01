@@ -94,11 +94,13 @@ git push -u origin main
 
 ### 在主页上公开邮箱
 
-首页和联系区目前没有直接写邮箱（避免被爬虫收集）。如果想公开，在 `index.html` 的 `contact-body` 段落里加一行：
+首页联系区已经放了一行公开邮箱（`index.html` 的 `contact-body` 里）：
 
 ```html
-<p><a class="text-link" href="mailto:你的邮箱">发封邮件</a></p>
+<p><a class="text-link" href="mailto:zqxx_1234@outlook.com">发封邮件</a></p>
 ```
+
+想换邮箱改 `href` 和显示文字即可；想撤掉就删掉这一行。注意邮箱公开后可能被爬虫收集，不想公开时删掉最省事。
 
 ## 许可
 
