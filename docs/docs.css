@@ -3,6 +3,15 @@
    依赖 ../styles.css 里的主题变量、页头页脚、按钮等基础样式
    ========================================================================== */
 
+/* ---------- 文档分区字体（自托管子集，见 assets/fonts/fonts.css） ---------- */
+body.docs-page {
+  --font-serif: "Docs Serif", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+  --font-sans: "Docs Sans", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", "Microsoft YaHei",
+    "Noto Sans SC", "Source Han Sans SC", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Docs Mono", "JetBrains Mono", "Cascadia Code", "Cascadia Mono", "SFMono-Regular", Consolas,
+    "Liberation Mono", Menlo, monospace;
+}
+
 /* ---------- 文档页头 ---------- */
 .docs-hero {
   position: relative;

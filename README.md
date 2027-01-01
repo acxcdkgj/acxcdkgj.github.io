@@ -18,6 +18,8 @@ assets/
   avatar.png          头像（来自 GitHub 账号 acxcdkgj）
   favicon.svg         站点图标（用头像的像素图案重新绘制）
   diskclean-*.png     DiskClean 的演示模式截图（取自 disk_clean 仓库 docs/shots）
+  fonts/              文档分区自托管字体：思源宋体（标题）、思源黑体（正文）、JetBrains Mono（等宽）
+                      fonts.css 里是 @font-face，*.woff2 是按文档页用字裁剪的子集，OFL-*.txt 是许可
 .nojekyll             告诉 GitHub Pages 原样发布文件，不要走 Jekyll 处理
 LICENSE               MIT 许可证
 ```
@@ -37,6 +39,8 @@ LICENSE               MIT 许可证
    ```
 
 3. 把 `docs/index.html` 页脚的「共 N 篇」改成实际篇数。
+
+文档页的字体不依赖外网：`assets/fonts/` 里的 woff2 是按现有页面文字裁剪的子集，没覆盖到的字会自动回退到系统字体（Windows 上是微软雅黑 / 宋体），所以改文案不用重新生成字体也能正常显示。
 
 ## 本地预览
 
