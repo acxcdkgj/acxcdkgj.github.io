@@ -92,15 +92,23 @@ git push -u origin main
 | 换项目截图 | 替换 `assets/diskclean-*.png`，同时更新 `index.html` 里对应的 `src` / `data-src` |
 | 绑定自定义域名 | 在仓库 Settings → Pages → Custom domain 填写；建好 CNAME 解析后，把 `index.html` 里 `canonical` 和 `og:url` 的地址一起改掉 |
 
-### 在主页上公开邮箱
+### 主页留言表单（自动发信）
 
-首页联系区已经放了一行公开邮箱（`index.html` 的 `contact-body` 里）：
+首页联系区的留言表单通过 [Web3Forms](https://web3forms.com/) 把访客填写的内容直接发到 **2194005747@qq.com**。
+GitHub Pages 只是静态托管，自己发不了邮件，所以借这类表单转发服务（免费版每月 250 条，不需要自己的服务器）。
+
+表单在 `index.html` 的 `contact-body` 里，关键是这一行：
 
 ```html
-<p><a class="text-link" href="mailto:zqxx_1234@outlook.com">发封邮件</a></p>
+<input type="hidden" name="access_key" value="你的 Access Key">
 ```
 
-想换邮箱改 `href` 和显示文字即可；想撤掉就删掉这一行。注意邮箱公开后可能被爬虫收集，不想公开时删掉最省事。
+- 没填 Access Key（或格式不对）时，`script.js` 会让表单保持隐藏，只显示「发封邮件」链接，不会出现点了没反应的按钮。
+- Access Key 需要邮箱主人在 [web3forms.com](https://web3forms.com/) 用 2194005747@qq.com 验证后获取（页面和邮件里都会给出，形如 `8-4-4-4-12` 的 UUID）。它不是密码，官方说明可以公开写在页面源码里。
+- 想换收件邮箱：用新邮箱再拿一个 Access Key 替换 `value` 即可。
+- `subject`、`from_name` 是邮件标题和发件人显示名；`botcheck` 是防机器人的隐藏陷阱字段，不要删。
+- 想撤掉表单：删掉 `index.html` 里的 `<form id="contact-form" ...>...</form>`，脚本找不到表单会自动跳过。
+- 原来的「发封邮件」链接（`mailto:zqxx_1234@outlook.com`）保留着，作为不想填表时的备用方式。
 
 ## 许可
 

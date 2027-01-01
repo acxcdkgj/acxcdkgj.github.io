@@ -1,7 +1,7 @@
 /* ==========================================================================
    acxcdkgj · 个人主页脚本（原生 JavaScript，无依赖）
    功能：主题切换 / 移动端菜单 / 页头状态 / 滚动高亮 / 滚动显现 /
-         终端打字机 / 截图切换与灯箱 / 数字滚动 / 页脚年份
+         终端打字机 / 截图切换与灯箱 / 数字滚动 / 页脚年份 / 留言表单
    ========================================================================== */
 (function () {
   'use strict';
@@ -409,4 +409,61 @@
   /* ---------- 10. 页脚年份 ---------- */
   var yearEl = $('#year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+  /* ---------- 11. 联系表单（Web3Forms，邮箱等配置见 README） ---------- */
+  var contactForm = $('#contact-form');
+  if (contactForm) {
+    var contactKeyInput = contactForm.querySelector('input[name="access_key"]');
+    var contactKey = contactKeyInput ? contactKeyInput.value.trim() : '';
+    var contactStatus = $('#contact-status');
+    var contactSubmit = contactForm.querySelector('button[type="submit"]');
+
+    // 只有填入了有效的 Access Key 才显示表单，否则保持隐藏（只留邮件链接）
+    var KEY_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+    if (KEY_RE.test(contactKey)) {
+      contactForm.hidden = false;
+      contactForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        if (contactForm.classList.contains('is-sending')) return;
+
+        var payload = {};
+        $$('input, textarea', contactForm).forEach(function (field) {
+          if (!field.name) return;
+          payload[field.name] = field.type === 'checkbox' ? (field.checked ? 'on' : '') : field.value;
+        });
+
+        contactForm.classList.add('is-sending');
+        if (contactSubmit) contactSubmit.disabled = true;
+        if (contactStatus) {
+          contactStatus.className = 'contact-status';
+          contactStatus.textContent = '';
+        }
+
+        fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(payload)
+        }).then(function (res) {
+          return res.json().catch(function () { return {}; }).then(function (data) {
+            if (!res.ok || !data.success) throw new Error(data.message || 'submit failed');
+            return data;
+          });
+        }).then(function () {
+          contactForm.reset();
+          if (contactStatus) {
+            contactStatus.className = 'contact-status is-ok';
+            contactStatus.textContent = '留言已发送，谢谢你！';
+          }
+        }).catch(function () {
+          if (contactStatus) {
+            contactStatus.className = 'contact-status is-err';
+            contactStatus.textContent = '发送失败了，可以稍后再试，或者直接发封邮件给我。';
+          }
+        }).then(function () {
+          contactForm.classList.remove('is-sending');
+          if (contactSubmit) contactSubmit.disabled = false;
+        });
+      });
+    }
+  }
 })();
