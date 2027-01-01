@@ -406,9 +406,13 @@
     });
   }
 
-  /* ---------- 10. 页脚年份 ---------- */
+  /* ---------- 10. 页脚年份 + 新年主题年份 ---------- */
+  var yearNow = String(new Date().getFullYear());
   var yearEl = $('#year');
-  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+  if (yearEl) yearEl.textContent = yearNow;
+  if (root.getAttribute('data-season') === 'newyear') {
+    $$('[data-newyear-year]').forEach(function (el) { el.textContent = yearNow; });
+  }
 
   /* ---------- 11. 联系表单（Web3Forms，邮箱等配置见 README） ---------- */
   var contactForm = $('#contact-form');

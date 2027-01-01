@@ -38,6 +38,14 @@
       }
       document.documentElement.setAttribute('data-theme', theme);
       document.documentElement.classList.add('js');
+
+      // 每年元旦（1 月 1 日，访客本地时间）自动启用新年主题：?season=newyear 预览，?season=off 关闭
+      var seasonParam = /[?&]season=([a-z]+)/.exec(window.location.search);
+      seasonParam = seasonParam ? seasonParam[1] : '';
+      var today = new Date();
+      if (seasonParam === 'newyear' || (!seasonParam && today.getMonth() === 0 && today.getDate() === 1)) {
+        document.documentElement.setAttribute('data-season', 'newyear');
+      }
     })();
   </script>
 </head>
@@ -204,7 +212,7 @@
           <h3 class="doc-h3">下载发行版（推荐）</h3>
           <p>
             到 <a class="doc-link" href="https://github.com/acxcdkgj/disk_clean/releases" target="_blank" rel="noopener noreferrer">disk_clean 的 Releases 页面</a> 下载最新版本。
-            目前的发行版是 <strong>rc-0.1.0</strong>（发行标签「大更新」），附件只有一个 <code>DiskClean.exe</code>，约 330 KB。
+            目前的发行版是 <strong>rc-0.1.0</strong>（发行标签「0.1.0」），附件只有一个 <code>DiskClean.exe</code>，约 330 KB。
           </p>
           <ul class="doc-list">
             <li><strong>免安装</strong>：把 <code>DiskClean.exe</code> 放到任意文件夹，双击运行即可。</li>
