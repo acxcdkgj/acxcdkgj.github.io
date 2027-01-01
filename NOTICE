@@ -1,0 +1,18 @@
+acxcdkgj.github.io
+Copyright (c) 2026 acxcdkgj
+
+This website (source code, text and documentation) is licensed under the
+MIT + NO CLAUDE License (MITNC-1.0).
+The full license text is in LICENSE. SPDX-License-Identifier: LicenseRef-MITNC-1.0
+
+The LICENSE text is the MITNC-1.0 template published by The Shop:
+  https://github.com/the-shop/mitnc
+  Copyright (c) 2026 The Shop
+
+Third-party material bundled with this site:
+  - Fonts in assets/fonts/: Noto Serif SC, Noto Sans SC, JetBrains Mono,
+    subsetted for this site under the SIL Open Font License 1.1
+    (see assets/fonts/OFL-*.txt).
+  - Screenshots of DiskClean (assets/diskclean-*.png) come from the DiskClean
+    project, https://github.com/acxcdkgj/disk_clean, which is licensed under
+    the same MIT + NO CLAUDE License (MITNC-1.0).

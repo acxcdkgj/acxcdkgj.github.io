@@ -21,7 +21,8 @@ assets/
   fonts/              文档分区自托管字体：思源宋体（标题）、思源黑体（正文）、JetBrains Mono（等宽）
                       fonts.css 里是 @font-face，*.woff2 是按文档页用字裁剪的子集，OFL-*.txt 是许可
 .nojekyll             告诉 GitHub Pages 原样发布文件，不要走 Jekyll 处理
-LICENSE               MIT 许可证
+LICENSE               MIT + NO CLAUDE License（MITNC-1.0）条款原文
+NOTICE                版权声明、许可模板来源与第三方素材说明
 ```
 
 ## 文档分区
@@ -98,6 +99,13 @@ git push -u origin main
 ```html
 <p><a class="text-link" href="mailto:你的邮箱">发封邮件</a></p>
 ```
+
+## 许可
+
+本站的源代码、文字和文档采用 **MIT + NO CLAUDE License**（MITNC-1.0，SPDX：`LicenseRef-MITNC-1.0`）：
+在 MIT 的基础上附加「NO CLAUDE」排除条款，属于源码公开（source-available），不是 OSI 认可的开源许可。
+完整条款见 [LICENSE](LICENSE)，版权与第三方素材说明见 [NOTICE](NOTICE)；许可模板来自 [the-shop/mitnc](https://github.com/the-shop/mitnc)。
+`assets/fonts/` 里的字体单独按 SIL Open Font License 1.1 授权（见 `assets/fonts/OFL-*.txt`）。
 
 ## 小提示
 
