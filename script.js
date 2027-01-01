@@ -84,12 +84,18 @@
     });
   }
 
-  /* ---------- 3. 页头滚动状态 ---------- */
+  /* ---------- 3. 页头滚动状态 + 顶部阅读进度条 ---------- */
   var header = $('#site-header');
+  var scrollProgress = $('.scroll-progress');
   var ticking = false;
 
   function updateHeader() {
     if (header) header.classList.toggle('is-scrolled', window.scrollY > 8);
+    if (scrollProgress) {
+      var max = doc.documentElement.scrollHeight - window.innerHeight;
+      var p = max > 0 ? Math.min(Math.max(window.scrollY / max, 0), 1) : 0;
+      scrollProgress.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    }
     ticking = false;
   }
   window.addEventListener('scroll', function () {
@@ -98,6 +104,7 @@
       window.requestAnimationFrame(updateHeader);
     }
   }, { passive: true });
+  window.addEventListener('resize', updateHeader);
   updateHeader();
 
   /* ---------- 4. 滚动高亮当前导航 ---------- */
