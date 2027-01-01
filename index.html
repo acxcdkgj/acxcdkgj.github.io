@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>acxcdkgj · 把日常的小麻烦，做成顺手的小工具</title>
-  <meta name="description" content="acxcdkgj（原 cjt-kg）的个人主页：一名喜欢折腾 Windows 桌面体验的开发者，用 C# 和 .NET 做小而实用的工具。代表项目 DiskClean 磁盘清理。">
+  <meta name="description" content="acxcdkgj（原 cjt-kg）的个人主页：一名喜欢折腾 Windows 桌面体验的开发者，用 C#、.NET 和 Rust 做小而实用的工具。代表项目 DiskClean 磁盘清理（C# 版与 Rust 重写版）。">
   <meta name="author" content="acxcdkgj">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f5f2ec">
@@ -15,12 +15,12 @@
   <meta property="og:locale" content="zh_CN">
   <meta property="og:site_name" content="acxcdkgj">
   <meta property="og:title" content="acxcdkgj · 个人主页">
-  <meta property="og:description" content="用 C# 和 .NET 做 Windows 桌面小工具，代表项目 DiskClean 磁盘清理。">
+  <meta property="og:description" content="用 C#、.NET 和 Rust 做 Windows 桌面小工具，代表项目 DiskClean 磁盘清理（C# 版与 Rust 重写版）。">
   <meta property="og:url" content="https://acxcdkgj.github.io/">
   <meta property="og:image" content="https://acxcdkgj.github.io/assets/avatar.png">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="acxcdkgj · 个人主页">
-  <meta name="twitter:description" content="用 C# 和 .NET 做 Windows 桌面小工具，代表项目 DiskClean 磁盘清理。">
+  <meta name="twitter:description" content="用 C#、.NET 和 Rust 做 Windows 桌面小工具，代表项目 DiskClean 磁盘清理（C# 版与 Rust 重写版）。">
   <meta name="twitter:image" content="https://acxcdkgj.github.io/assets/avatar.png">
 
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -138,8 +138,8 @@
             把日常的小麻烦，<br>做成顺手<span class="hl">小工具</span>。
           </h1>
           <p class="hero-lead">
-            一名喜欢折腾 Windows 桌面体验的开发者，平时用 C# 和 .NET 写点小而实用的东西。
-            最近在打磨 <strong>DiskClean</strong>：先让你看清磁盘里装着什么，再由你决定清不清。
+            一名喜欢折腾 Windows 桌面体验的开发者，平时用 C#、.NET 和 Rust 写点小而实用的东西。
+            最近在打磨 <strong>DiskClean</strong>：先让你看清磁盘里装着什么，再由你决定清不清；C# 版和 Rust 重写版功能等价。
           </p>
           <div class="hero-cta">
             <a class="btn btn-primary" href="#projects">
@@ -154,6 +154,7 @@
           <ul class="hero-tags" aria-label="关键词">
             <li>Windows 桌面</li>
             <li>C# / .NET</li>
+            <li>Rust</li>
             <li>开源</li>
           </ul>
         </div>
@@ -169,9 +170,9 @@
               <div class="t-line"><span class="t-prompt">PS ~&gt;</span> <span class="t-cmd">whoami</span></div>
               <div class="t-line t-out" data-type="true">acxcdkgj（原 cjt-kg）· 开发者 / 工具爱好者</div>
               <div class="t-line"><span class="t-prompt">PS ~&gt;</span> <span class="t-cmd">Get-Skills</span></div>
-              <div class="t-line t-out" data-type="true">C#  ·  .NET  ·  WPF  ·  Git</div>
+              <div class="t-line t-out" data-type="true">C#  ·  .NET  ·  WPF  ·  Rust  ·  Git</div>
               <div class="t-line"><span class="t-prompt">PS ~&gt;</span> <span class="t-cmd">Get-Project -Featured</span></div>
-              <div class="t-line t-out t-accent" data-type="true">DiskClean —— 看清再清理的磁盘清理工具</div>
+              <div class="t-line t-out t-accent" data-type="true">DiskClean —— 看清再清理的磁盘清理工具（C# / Rust 双版本）</div>
               <div class="t-line"><span class="t-prompt">PS ~&gt;</span> <span class="t-cursor" aria-hidden="true"></span></div>
             </div>
             <div class="terminal-foot">
@@ -198,11 +199,11 @@
           </div>
           <div class="stat">
             <dt>主力语言</dt>
-            <dd><span class="stat-num stat-word">C#</span></dd>
+            <dd><span class="stat-num stat-word">C# / Rust</span></dd>
           </div>
           <div class="stat">
             <dt>最近更新</dt>
-            <dd><span class="stat-num stat-word">2026.12</span></dd>
+            <dd><span class="stat-num stat-word">2027.01</span></dd>
           </div>
         </dl>
       </div>
@@ -302,32 +303,41 @@
             <p class="pill-row">
               <span class="pill pill-solid">精选项目</span>
               <span class="pill">Windows 桌面应用</span>
+              <span class="pill">C# / Rust 双版本</span>
             </p>
             <h3 class="feature-title" id="diskclean-title">DiskClean 磁盘清理</h3>
-            <p class="feature-en">DISK CLEAN · WPF / .NET 9</p>
+            <p class="feature-en">DISK CLEAN · WPF / .NET 9 · RUST</p>
             <p class="feature-desc">
               一个 Windows 桌面磁盘清理工具。先用<strong>只读扫描</strong>找出缓存、临时文件和更新残留，
               用大白话告诉你每一项是什么、为什么在那儿、是否安全；再由你勾选并确认后才删除。
               内置的<strong>空间地图</strong>可以一层层点进文件夹，看看到底是谁占着磁盘。
+              现在有 C#（WPF / .NET 9）和 Rust 重写版（单个 <code>diskc.exe</code>，无需运行时）两个功能等价的发行版。
             </p>
             <ul class="feature-points">
               <li>扫描只读，点「清理所选」并确认后才删除</li>
               <li>文档、桌面、图片等个人文件夹硬性保护</li>
               <li>不联网、无遥测、没有账号，正在用的文件直接跳过</li>
+              <li>双发行版：<code>DiskClean.exe</code>（C#）与 <code>diskc.exe</code>（Rust）功能等价</li>
             </ul>
             <ul class="tech-list" aria-label="技术栈">
               <li>C#</li>
               <li>WPF</li>
               <li>.NET 9</li>
+              <li>Rust</li>
+              <li>eframe / egui</li>
               <li>Windows</li>
             </ul>
             <div class="feature-actions">
-              <a class="btn btn-primary" href="https://github.com/acxcdkgj/disk_clean" target="_blank" rel="noopener noreferrer">
+              <a class="btn btn-primary" href="https://github.com/acxcdkgj/disk_clean/releases" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M10 3v9M6 8l4 4 4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>下载发行版</span>
+              </a>
+              <a class="btn btn-ghost" href="https://github.com/acxcdkgj/disk_clean" target="_blank" rel="noopener noreferrer">
                 <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
                 <span>查看源码</span>
                 <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true" focusable="false"><path d="M7 5h8v8M15 5l-9.5 9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </a>
-              <span class="star-count" title="GitHub 上的 Star 数（2026 年 12 月）">
+              <span class="star-count" title="GitHub 上的 Star 数（2027 年 1 月）">
                 <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><path d="M10 2.2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L10 14.6l-4.8 2.5.9-5.4L2.2 7.9l5.4-.8z" fill="currentColor"/></svg>
                 <span>1</span>
                 <span class="sr-only">个 Star</span>
@@ -380,6 +390,7 @@
             </header>
             <ul class="stack-list">
               <li><span class="stack-dot" aria-hidden="true"></span><div><strong>C#</strong><small>写 DiskClean 的核心逻辑与命令行入口</small></div></li>
+              <li><span class="stack-dot" aria-hidden="true"></span><div><strong>Rust</strong><small>写 DiskClean 的 Rust 重写版（rust 分支）</small></div></li>
               <li><span class="stack-dot" aria-hidden="true"></span><div><strong>XAML</strong><small>搭 WPF 界面、样式和弹层</small></div></li>
               <li><span class="stack-dot" aria-hidden="true"></span><div><strong>PowerShell</strong><small>构建、发布和日常脚本</small></div></li>
               <li><span class="stack-dot" aria-hidden="true"></span><div><strong>HTML / CSS / JavaScript</strong><small>比如你现在看到的这个主页</small></div></li>
@@ -394,6 +405,7 @@
             <ul class="stack-list">
               <li><span class="stack-dot" aria-hidden="true"></span><div><strong>.NET 9</strong><small>DiskClean 的目标运行时</small></div></li>
               <li><span class="stack-dot" aria-hidden="true"></span><div><strong>WPF</strong><small>做原生 Windows 桌面界面</small></div></li>
+              <li><span class="stack-dot" aria-hidden="true"></span><div><strong>eframe / egui</strong><small>Rust 版 DiskClean 的界面库</small></div></li>
               <li><span class="stack-dot" aria-hidden="true"></span><div><strong>Windows 桌面</strong><small>关注资源管理器、回收站等系统细节</small></div></li>
               <li><span class="stack-dot" aria-hidden="true"></span><div><strong>GitHub Pages</strong><small>免费托管纯静态站点</small></div></li>
             </ul>

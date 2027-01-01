@@ -17,7 +17,7 @@ docs/
 assets/
   avatar.png          头像（来自 GitHub 账号 acxcdkgj）
   favicon.svg         站点图标（用头像的像素图案重新绘制）
-  diskclean-*.png     DiskClean 的演示模式截图（取自 disk_clean 仓库 docs/shots）
+  diskclean-*.png     DiskClean 的演示模式截图（取自 disk_clean 仓库 docs/shots，C# 版与 Rust 版画面一致）
   fonts/              文档分区自托管字体：思源宋体（标题）、思源黑体（正文）、JetBrains Mono（等宽）
                       fonts.css 里是 @font-face，*.woff2 是按文档页用字裁剪的子集，OFL-*.txt 是许可
 .nojekyll             告诉 GitHub Pages 原样发布文件，不要走 Jekyll 处理

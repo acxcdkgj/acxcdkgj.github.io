@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DiskClean 使用手册 · 文档 · acxcdkgj</title>
-  <meta name="description" content="DiskClean 使用手册：下载与安装、界面导览、三步完成清理、十种清理分类、空间地图、安全设计、命令行模式、演示模式、构建测试与常见问题。">
+  <meta name="description" content="DiskClean 使用手册：C# 版与 Rust 重写版的下载与安装、界面导览、三步完成清理、十种清理分类、空间地图、安全设计、命令行模式、演示模式、构建测试与常见问题。">
   <meta name="author" content="acxcdkgj">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f5f2ec">
@@ -116,10 +116,10 @@
           第一次使用，建议先读「三步完成清理」和「安全设计」两节。
         </p>
         <ul class="docs-meta" aria-label="手册信息">
-          <li><span>适用版本</span><strong>rc-0.1.0</strong></li>
+          <li><span>适用版本</span><strong>rc-0.1.0（C# 版 / Rust 版）</strong></li>
           <li><span>系统要求</span><strong>Windows 10 / 11（x64）</strong></li>
-          <li><span>运行时</span><strong>.NET 9 桌面运行时</strong></li>
-          <li><span>最后更新</span><strong>2026-12-31</strong></li>
+          <li><span>运行时</span><strong>.NET 9（C# 版）/ 无需（Rust 版）</strong></li>
+          <li><span>最后更新</span><strong>2027-01-01</strong></li>
         </ul>
       </div>
     </section>
@@ -178,7 +178,8 @@
           <p class="doc-num"><span>01</span> 简介</p>
           <h2 class="doc-h2" id="h-overview">这是什么</h2>
           <p class="doc-lead">
-            DiskClean 是一个 Windows 桌面磁盘清理工具，用 C# 和 WPF 编写，运行在 .NET 9 上。
+            DiskClean 是一个 Windows 桌面磁盘清理工具，用 C# 和 WPF 编写，运行在 .NET 9 上；
+            <code>rust</code> 分支上还有一份功能等价的 Rust 重写版（eframe / egui，单个 <code>diskc.exe</code>，不需要运行时）。
             它要解决的问题很具体：C 盘快满了，但你不知道空间被谁占了，也不知道删了会不会出事。
           </p>
           <p>
@@ -201,32 +202,62 @@
         <section class="doc-section" id="download" aria-labelledby="h-download">
           <p class="doc-num"><span>02</span> 开始使用</p>
           <h2 class="doc-h2" id="h-download">获取与安装</h2>
-          <p class="doc-lead">DiskClean 是免安装的单文件程序：下载、装好运行时，双击就能用。</p>
+          <p class="doc-lead">DiskClean 提供两个功能等价的发行版：C# 版（WPF / .NET 9）和 Rust 重写版（eframe / egui）。都是免安装的单文件程序，下载后双击就能用。</p>
 
           <h3 class="doc-h3">下载发行版（推荐）</h3>
           <p>
             到 <a class="doc-link" href="https://github.com/acxcdkgj/disk_clean/releases" target="_blank" rel="noopener noreferrer">disk_clean 的 Releases 页面</a> 下载最新版本。
-            目前的发行版是 <strong>rc-0.1.0</strong>（发行标签「0.1.0」），附件只有一个 <code>DiskClean.exe</code>，约 330 KB。
+            Releases 里有两个附件，对应两个功能等价的版本：
           </p>
+          <div class="doc-table-wrap">
+            <table class="doc-table">
+              <caption>两个发行版怎么选</caption>
+              <thead>
+                <tr><th scope="col">版本</th><th scope="col">发行标签 / 附件</th><th scope="col">运行时</th><th scope="col">适合谁</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">C# 版（main 分支）</th>
+                  <td><code>0.1.0</code>（rc-0.1.0）· <code>DiskClean.exe</code>，约 330 KB</td>
+                  <td>.NET 9 桌面运行时（x64）</td>
+                  <td>已经装了 .NET 9，或者想用最成熟的版本。</td>
+                </tr>
+                <tr>
+                  <th scope="row">Rust 版（rust 分支）</th>
+                  <td><code>rust0.1.0</code>（rust-rc-0.1.0）· <code>diskc.exe</code>，约 5.3 MB</td>
+                  <td>不需要运行时；图形界面需要可用的显卡驱动（OpenGL）</td>
+                  <td>不想装 .NET，想要一个真正独立的单文件程序。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
           <ul class="doc-list">
-            <li><strong>免安装</strong>：把 <code>DiskClean.exe</code> 放到任意文件夹，双击运行即可。</li>
-            <li><strong>需要 .NET 9 桌面运行时</strong>：发行包是依赖框架的单文件版本，第一次运行前请先安装 <a class="doc-link" href="https://dotnet.microsoft.com/download/dotnet/9.0" target="_blank" rel="noopener noreferrer">.NET 9 桌面运行时</a>（Desktop Runtime，x64）。</li>
+            <li><strong>免安装</strong>：把 <code>DiskClean.exe</code> 或 <code>diskc.exe</code> 放到任意文件夹，双击运行即可。</li>
+            <li><strong>C# 版需要 .NET 9 桌面运行时</strong>：发行包是依赖框架的单文件版本，第一次运行前请先安装 <a class="doc-link" href="https://dotnet.microsoft.com/download/dotnet/9.0" target="_blank" rel="noopener noreferrer">.NET 9 桌面运行时</a>（Desktop Runtime，x64）。</li>
+            <li><strong>Rust 版不需要运行时</strong>：单个 <code>diskc.exe</code> 就包含图形界面和命令行；但在没有 3D 加速的远程桌面或虚拟机里，图形界面可能因为缺少 OpenGL 而无法创建窗口，命令行模式不受影响。</li>
+            <li><strong>没有安装包和代码签名</strong>：两个版本都只提供单个 exe，没有安装包、自动更新和代码签名，首次运行时 Windows SmartScreen 可能提示「未知发布者」，确认来源是 disk_clean 仓库后选择「仍要运行」即可。</li>
             <li><strong>管理员权限可选</strong>：普通权限就能完成大部分清理；想清理 Windows 更新残留更彻底，可以右键「以管理员身份运行」。程序启动时不会主动申请管理员权限。</li>
           </ul>
 
           <div class="doc-callout is-tip" role="note">
             <p class="doc-callout-title">先试试，再真删</p>
-            <p>第一次使用，或者只想看看界面，可以用 <code>DiskClean.exe --demo</code> 启动演示模式：所有数字、扫描结果和清理动作都是模拟的，不会读写真实磁盘。<a class="doc-link" href="#demo">了解演示模式</a></p>
+            <p>第一次使用，或者只想看看界面，可以用 <code>DiskClean.exe --demo</code>（Rust 版是 <code>diskc.exe --demo</code>）启动演示模式：所有数字、扫描结果和清理动作都是模拟的，不会读写真实磁盘。<a class="doc-link" href="#demo">了解演示模式</a></p>
           </div>
 
-          <h3 class="doc-h3">从源码构建</h3>
-          <p>需要 .NET 9 SDK（Windows）。在仓库根目录的 PowerShell 里执行：</p>
+          <h3 class="doc-h3">从源码构建：C# 版</h3>
+          <p>需要 .NET 9 SDK（Windows）。在 main 分支仓库根目录的 PowerShell 里执行：</p>
           <pre class="doc-code" tabindex="0"><code>dotnet publish src/DiskClean.App/DiskClean.App.csproj -c Release `
   -r win-x64 --self-contained false -p:PublishSingleFile=true -o dist</code></pre>
           <p>
             也可以直接编译后运行：<code>dotnet build DiskClean.sln -c Release</code>，
             编好的程序在 <code>src\DiskClean.App\bin\Release\net9.0-windows\DiskClean.exe</code>。
           </p>
+
+          <h3 class="doc-h3">从源码构建：Rust 版</h3>
+          <p>需要 Rust 稳定版工具链（edition 2024，rustc 1.85 或更新）和 Windows。切到 <code>rust</code> 分支后，在仓库根目录执行：</p>
+          <pre class="doc-code" tabindex="0"><code>cargo test -p diskc-core             # 核心库测试（在临时沙盒目录里进行）
+cargo build -p diskc-app --release   # 生成 target\release\diskc.exe</code></pre>
+          <p>编好的程序是 <code>target\release\diskc.exe</code>；加 <code>--demo</code> 可以先用演示数据打开界面。</p>
 
           <div class="doc-table-wrap">
             <table class="doc-table">
@@ -236,9 +267,10 @@
               </thead>
               <tbody>
                 <tr><th scope="row">操作系统</th><td>Windows 10 / 11（x64）</td></tr>
-                <tr><th scope="row">运行时（发行版）</th><td>.NET 9 桌面运行时（Desktop Runtime）</td></tr>
-                <tr><th scope="row">SDK（源码构建）</th><td>.NET 9 SDK</td></tr>
-                <tr><th scope="row">安装方式</th><td>免安装，双击 <code>DiskClean.exe</code> 即可</td></tr>
+                <tr><th scope="row">运行时（C# 版发行版）</th><td>.NET 9 桌面运行时（Desktop Runtime）</td></tr>
+                <tr><th scope="row">运行时（Rust 版发行版）</th><td>不需要；图形界面需要可用的显卡驱动（OpenGL）</td></tr>
+                <tr><th scope="row">SDK（源码构建）</th><td>C# 版：.NET 9 SDK；Rust 版：Rust 稳定版（rustc 1.85+，edition 2024）</td></tr>
+                <tr><th scope="row">安装方式</th><td>免安装，双击 <code>DiskClean.exe</code> 或 <code>diskc.exe</code> 即可</td></tr>
                 <tr><th scope="row">管理员权限</th><td>可选，清理 Windows 更新残留时更彻底</td></tr>
               </tbody>
             </table>
@@ -252,6 +284,7 @@
           <p class="doc-lead">
             主窗口顶部只有两个页面：「清理」和「空间地图」。启动后默认进入清理页；
             演示模式下，标题旁会出现「演示模式 · 不会动真实文件」的黄色标签。
+            Rust 版（<code>diskc.exe</code>）的界面与 C# 版逐屏对齐：同样的页面、文案和配色，默认窗口 1040×760，最小 880×640。
           </p>
           <div class="doc-cards">
             <div class="doc-card">
@@ -284,7 +317,7 @@
           <ol class="doc-steps">
             <li>
               <h3>打开并扫描</h3>
-              <p>双击 <code>DiskClean.exe</code>（想清理 Windows 更新残留更彻底，就右键「以管理员身份运行」），在清理页点「开始扫描」。首次启动时系统扫描可能稍慢，完整扫描大约需要 30 秒。扫描全程只读，不会删除任何东西。</p>
+              <p>双击 <code>DiskClean.exe</code>（Rust 版是 <code>diskc.exe</code>；想清理 Windows 更新残留更彻底，就右键「以管理员身份运行」），在清理页点「开始扫描」。首次启动时系统扫描可能稍慢：C# 版完整扫描大约 30 秒，Rust 版本机实测约 5 分钟（演示模式不需要等待）。扫描全程只读，不会删除任何东西。</p>
             </li>
             <li>
               <h3>逐项查看，按需勾选</h3>
@@ -457,7 +490,7 @@
             </div>
             <div class="doc-safety-item">
               <h3>不联网、无遥测、无账号</h3>
-              <p>程序不发起任何网络请求。如果崩溃，错误只会写到本机的 <code>%LOCALAPPDATA%\DiskClean\crash.log</code>，不会发送到任何地方。</p>
+              <p>程序不发起任何网络请求。如果崩溃，错误只会写到本机的 <code>%LOCALAPPDATA%\DiskClean\crash.log</code>；偏好设置只存在本机 <code>%LOCALAPPDATA%\DiskClean\settings.json</code>（上次扫描时间、「由你决定」的项目是否放进回收站），不会发送到任何地方。两个版本的路径相同。</p>
             </div>
             <div class="doc-safety-item">
               <h3>演示模式不读真实磁盘</h3>
@@ -475,6 +508,7 @@
           <p class="doc-num"><span>08</span> 进阶用法</p>
           <h2 class="doc-h2" id="h-cli">命令行模式</h2>
           <p class="doc-lead">除了图形界面，DiskClean 也可以从脚本或计划任务里运行：先只读扫描留档，确认后再清理。</p>
+          <p>两个版本的命令行用法基本一致：下面的示例以 <code>DiskClean.exe</code> 为例，Rust 版把命令名换成 <code>diskc.exe</code> 即可（C# 版另有 <code>--json</code> 选项，Rust 版的帮助里没有列出）。</p>
 
           <div class="doc-table-wrap">
             <table class="doc-table">
@@ -529,8 +563,10 @@
               </thead>
               <tbody>
                 <tr><td><code>--categories a,b</code></td><td>和 <code>--scan-report</code> 搭配，只扫描指定分类。</td></tr>
+                <tr><td><code>--recycle-review</code></td><td><code>--clean</code> 时把「由你决定」的文件放进回收站（这是默认行为，显式写出更明确）。</td></tr>
                 <tr><td><code>--permanent</code></td><td><code>--clean</code> 时把「由你决定」的文件改为永久删除（默认是放进回收站）。</td></tr>
                 <tr><td><code>--report &lt;文件&gt;</code></td><td>把清理结果写成文本。</td></tr>
+                <tr><td><code>--json</code></td><td>C# 版：配合 <code>--scan-report</code> / <code>--clean</code> 额外输出 JSON（写到 <code>--report</code> 指定的文件或标准输出）。</td></tr>
                 <tr><td><code>--demo</code></td><td>使用演示数据，不读写真实磁盘。</td></tr>
                 <tr><td><code>--help</code> / <code>--version</code></td><td>查看帮助 / 版本号。</td></tr>
                 <tr><td><code>--shots &lt;目录&gt;</code></td><td>开发用：用演示数据把每个界面导出成 PNG；加 <code>--live</code> 会对真实磁盘做一次只读扫描并导出首页和结果页（同样不删除任何东西）。</td></tr>
@@ -575,27 +611,38 @@ DiskClean.exe --clean all --yes --demo</code></pre>
           <p class="doc-num"><span>09</span> 放心体验</p>
           <h2 class="doc-h2" id="h-demo">演示模式</h2>
           <p class="doc-lead">想先看看 DiskClean 长什么样、会怎么操作，又不想动真实磁盘？用演示模式。</p>
-          <pre class="doc-code" tabindex="0"><code>DiskClean.exe --demo</code></pre>
+          <pre class="doc-code" tabindex="0"><code>DiskClean.exe --demo
+# Rust 版
+diskc.exe --demo</code></pre>
           <p>加上 <code>--demo</code> 之后：</p>
           <ul class="doc-list">
             <li>首页数字、扫描结果和空间地图<strong>全部是示例数据</strong>，不会读取真实磁盘；</li>
             <li>清理动作也是<strong>模拟</strong>的，完成页会明确写着「演示完成（没有删除任何真实文件）」；</li>
             <li>窗口标题旁会出现「演示模式 · 不会动真实文件」的黄色标签，提醒你当前不在真实模式；</li>
-            <li>命令行子命令同样支持 <code>--demo</code>，例如 <code>DiskClean.exe --scan-report report.txt --demo</code>。</li>
+            <li>命令行子命令同样支持 <code>--demo</code>，例如 <code>DiskClean.exe --scan-report report.txt --demo</code>（Rust 版为 <code>diskc.exe --scan-report report.txt --demo</code>）。</li>
           </ul>
-          <p>本手册里的截图全部来自演示模式。</p>
+          <p>本手册里的截图全部来自演示模式（取自 C# 版，Rust 版画面一致，仓库里的 <code>docs/shots-rust/</code> 有 Rust 版自己的 7 张截图）。</p>
         </section>
 
         <!-- 10 -->
         <section class="doc-section" id="build" aria-labelledby="h-build">
           <p class="doc-num"><span>10</span> 开发者</p>
           <h2 class="doc-h2" id="h-build">构建与测试</h2>
-          <p class="doc-lead">需要 .NET 9 SDK（Windows）。在仓库根目录执行：</p>
+          <h3 class="doc-h3">C# 版（main 分支）</h3>
+          <p>需要 .NET 9 SDK（Windows）。在仓库根目录执行：</p>
           <pre class="doc-code" tabindex="0"><code>dotnet build DiskClean.sln -c Release
 dotnet test tests/DiskClean.Tests/DiskClean.Tests.csproj</code></pre>
           <p>
             测试全部在临时沙盒目录里进行：测试代码会自己造一份假的用户目录、Windows 目录和 ProgramData，<strong>不会碰真实用户文件</strong>。
             rc-0.1.0 的 53 个自动化测试覆盖了：保护规则、只读测量、按年龄删除、目录联接跳过、占用文件跳过、回收站优先清空、重复确认保护、「由你决定」项进回收站/永久删除、空间地图、路径定义、偏好设置和报告输出。
+          </p>
+
+          <h3 class="doc-h3">Rust 版（rust 分支）</h3>
+          <p>需要 Rust 稳定版工具链（edition 2024，rustc 1.85 或更新）。Rust 侧是一个 Cargo 工作区，同样在临时沙盒目录里测试，<strong>不会碰真实用户文件</strong>：</p>
+          <pre class="doc-code" tabindex="0"><code>cargo test -p diskc-core            # 核心库测试
+cargo build -p diskc-app --release  # 生成 target\release\diskc.exe</code></pre>
+          <p>
+            Rust 版 rc-0.1.0 的 58 个自动化测试覆盖了同样的范围：保护规则、只读测量、目录联接跳过、占用文件跳过、回收站处理、确认保护、空间地图、路径定义、偏好设置和报告输出。
           </p>
           <div class="doc-table-wrap">
             <table class="doc-table">
@@ -607,7 +654,9 @@ dotnet test tests/DiskClean.Tests/DiskClean.Tests.csproj</code></pre>
                 <tr><td><code>src/DiskClean.Core/</code></td><td>与界面无关的核心逻辑：<code>Guard.cs</code>（受保护路径规则）、<code>SafeFs.cs</code>（带护栏的测量与删除）、<code>Scanner.cs</code>（只读扫描）、<code>Cleaner.cs</code>（按选择清理）、<code>SpaceScanner.cs</code>（空间地图）等，可单独测试。</td></tr>
                 <tr><td><code>src/DiskClean.App/</code></td><td>WPF 界面与命令行入口：<code>MainWindow.xaml(.cs)</code>（清理 / 空间地图两个页面和弹层）、<code>Vms.cs</code>（视图模型）、<code>App.xaml(.cs)</code>（样式、启动参数、命令行模式）。</td></tr>
                 <tr><td><code>tests/DiskClean.Tests/</code></td><td>xUnit 测试，包含自造的沙盒目录。</td></tr>
-                <tr><td><code>docs/shots/</code></td><td>截图（由 <code>--demo --shots</code> 生成）。</td></tr>
+                <tr><td><code>docs/shots/</code></td><td>C# 版截图（由 <code>--demo --shots</code> 生成）。</td></tr>
+                <tr><td><code>Cargo.toml</code>、<code>crates/</code>（仅 rust 分支）</td><td>Rust 工作区：<code>crates/diskc-core/</code> 是核心库（对应 <code>DiskClean.Core</code>），<code>crates/diskc-app/</code> 生成 <code>diskc.exe</code>（图形界面在 <code>src/gui/</code>，命令行在 <code>src/cli.rs</code>）；C# 的 <code>src/</code>、<code>tests/</code>、<code>DiskClean.sln</code> 原样保留。</td></tr>
+                <tr><td><code>docs/shots-rust/</code>（仅 rust 分支）</td><td>Rust 版截图（由 <code>diskc.exe --shots</code> 生成）。</td></tr>
               </tbody>
             </table>
           </div>
@@ -619,8 +668,20 @@ dotnet test tests/DiskClean.Tests/DiskClean.Tests.csproj</code></pre>
           <h2 class="doc-h2" id="h-faq">常见问题</h2>
           <div class="doc-faq">
             <details>
+              <summary>两个版本有什么区别，该选哪个？</summary>
+              <p>功能、界面和安全规则完全等价，清理分类、命令行参数和设置文件都相同。C# 版（<code>DiskClean.exe</code>，约 330 KB）需要 .NET 9 桌面运行时，扫描较快（约 30 秒）；Rust 版（<code>diskc.exe</code>，约 5.3 MB）不需要任何运行时，但图形界面依赖 OpenGL，完整扫描本机实测约 5 分钟。已经装了 .NET 9 就选 C# 版；不想装运行时、想要真正独立的单文件程序就选 Rust 版。</p>
+            </details>
+            <details>
               <summary>运行 DiskClean.exe 时提示缺少 .NET，怎么办？</summary>
-              <p>发行版是依赖框架的单文件程序，需要本机已安装 .NET 9 桌面运行时（Desktop Runtime，x64）。装好后再双击即可；或者安装 .NET 9 SDK 后从源码构建。</p>
+              <p>发行版是依赖框架的单文件程序，需要本机已安装 .NET 9 桌面运行时（Desktop Runtime，x64）。装好后再双击即可；或者改用不需要运行时的 Rust 版 <code>diskc.exe</code>，也可以安装 .NET 9 SDK 后从源码构建。</p>
+            </details>
+            <details>
+              <summary>diskc.exe 打不开，或者窗口一闪就消失？</summary>
+              <p>Rust 版的图形界面依赖 OpenGL（eframe 的 glow 渲染）。在没有 3D 加速的远程桌面或虚拟机里，窗口可能无法创建：程序会把原因写入 <code>%LOCALAPPDATA%\DiskClean\crash.log</code> 并以退出码 1 结束。可以先在终端里运行 <code>diskc.exe --version</code> 或命令行模式确认程序本身正常，或者改用 C# 版。</p>
+            </details>
+            <details>
+              <summary>运行时 SmartScreen 提示「未知发布者」，安全吗？</summary>
+              <p>两个版本都只提供单个 exe，没有安装包、自动更新和代码签名，所以 Windows 可能弹出「已保护你的电脑」。确认文件是从 <a class="doc-link" href="https://github.com/acxcdkgj/disk_clean/releases" target="_blank" rel="noopener noreferrer">disk_clean 的 Releases 页面</a> 下载的之后，点「更多信息」→「仍要运行」即可。</p>
             </details>
             <details>
               <summary>清理掉的文件还能找回来吗？</summary>
@@ -636,11 +697,11 @@ dotnet test tests/DiskClean.Tests/DiskClean.Tests.csproj</code></pre>
             </details>
             <details>
               <summary>第一次扫描为什么有点慢？</summary>
-              <p>首次启动时系统扫描可能较慢，完整扫描大约需要 30 秒。之后的扫描会快一些。</p>
+              <p>首次启动时需要遍历浏览器缓存和用户文件夹，C# 版完整扫描大约需要 30 秒；Rust 版本机实测约 5 分钟（包含截图脚本的固定等待时间），之后的扫描会快一些。演示模式不需要等待扫描。</p>
             </details>
             <details>
               <summary>DiskClean 会联网或上传数据吗？</summary>
-              <p>不会。程序不发起任何网络请求，没有遥测，也没有账号。如果崩溃，错误只会写到本机的 <code>%LOCALAPPDATA%\DiskClean\crash.log</code>，不会发送到任何地方。</p>
+              <p>不会。程序不发起任何网络请求，没有遥测，也没有账号。如果崩溃，错误只会写到本机的 <code>%LOCALAPPDATA%\DiskClean\crash.log</code>；偏好设置只保存在 <code>%LOCALAPPDATA%\DiskClean\settings.json</code>，不会发送到任何地方。</p>
             </details>
             <details>
               <summary>Windows.old 为什么没有被直接清理？</summary>
@@ -648,7 +709,7 @@ dotnet test tests/DiskClean.Tests/DiskClean.Tests.csproj</code></pre>
             </details>
             <details>
               <summary>这个版本有什么已知限制？</summary>
-              <p>rc-0.1.0 还没有在真实用户数据上实际执行过删除：清理逻辑只在沙盒测试和演示模式中验证过，真实磁盘上只验证了只读扫描；空间地图在真实磁盘上仅以只读方式验证；部分 Windows 本地化文本和标点仍为英文或半角。</p>
+              <p>C# 版和 Rust 版的 rc-0.1.0 都还没有在真实用户数据上实际执行过删除：清理逻辑只在沙盒测试和演示模式中验证过，真实磁盘上只验证了只读扫描；空间地图在真实磁盘上仅以只读方式验证（Rust 版的空间地图图形界面只在演示数据上实际点击浏览过）。C# 版部分 Windows 本地化文本和标点仍为英文或半角；Rust 版中文换行由 egui 按字符折行，不做避头尾处理，个别标点可能落在行首。两个版本都没有安装包、自动更新和代码签名。</p>
             </details>
           </div>
         </section>
@@ -664,6 +725,9 @@ dotnet test tests/DiskClean.Tests/DiskClean.Tests.csproj</code></pre>
             再次分发时请保留仓库里 <code>LICENSE</code> 与 <code>NOTICE</code> 中的版权与许可信息。
           </p>
           <p>
+            <code>rust</code> 分支上的 Rust 工作区（<code>Cargo.toml</code>、<code>crates/</code>）属于同一个项目，以同一许可发布，各 <code>Cargo.toml</code> 的 license 字段同为 <code>LicenseRef-MITNC-1.0</code>。
+          </p>
+          <p>
             这个主页本身（包括你现在看的文档分区）也采用同一份 <strong>MIT + NO CLAUDE License</strong>（MITNC-1.0），
             完整条款与说明见本站仓库的 <code>LICENSE</code> 和 <code>NOTICE</code>。
           </p>
@@ -672,7 +736,7 @@ dotnet test tests/DiskClean.Tests/DiskClean.Tests.csproj</code></pre>
             但没有复制其源代码；界面、核心逻辑与文本均为独立实现。
           </p>
           <p class="doc-source">
-            本手册依据 disk_clean 仓库的 README 与 rc-0.1.0 发行说明整理，最后更新于 2026-12-31。
+            本手册依据 disk_clean 仓库的 README 与 0.1.0（rc-0.1.0）、rust0.1.0（rust-rc-0.1.0）发行说明整理，最后更新于 2027-01-01。
             如果文档与程序实际表现不一致，以程序为准，也欢迎告诉我们。
           </p>
         </section>
@@ -713,7 +777,7 @@ dotnet test tests/DiskClean.Tests/DiskClean.Tests.csproj</code></pre>
           <span>© <span id="year">2026</span> acxcdkgj（原 cjt-kg）</span>
         </a>
       </p>
-      <p class="footer-note">DiskClean 使用手册 · 适用版本 rc-0.1.0</p>
+      <p class="footer-note">DiskClean 使用手册 · 适用版本 rc-0.1.0（C# / Rust）</p>
       <a class="footer-top" href="#top" aria-label="回到页面顶部">
         <span>回到顶部</span>
         <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true" focusable="false"><path d="M10 16V5M5 10l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
