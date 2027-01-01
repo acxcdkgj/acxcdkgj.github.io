@@ -5,11 +5,11 @@
 
 /* ---------- 文档分区字体（自托管子集，见 assets/fonts/fonts.css） ---------- */
 body.docs-page {
-  /* 与主页大标题相同的内置衬线字体栈（不排 Docs Serif） */
-  --font-serif-site: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
-  --font-serif: "Docs Serif", var(--font-serif-site);
-  --font-sans: "Docs Sans", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", "Microsoft YaHei",
+  /* 主页界面同一套黑体字体栈（「你好，我是 acxcdkgj」那行用的就是它） */
+  --font-sans-site: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", "Microsoft YaHei",
     "Noto Sans SC", "Source Han Sans SC", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Docs Serif", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+  --font-sans: "Docs Sans", var(--font-sans-site);
   --font-mono: "Docs Mono", "JetBrains Mono", "Cascadia Code", "Cascadia Mono", "SFMono-Regular", Consolas,
     "Liberation Mono", Menlo, monospace;
 }
@@ -121,7 +121,7 @@ body.docs-page {
 }
 .docs-index-inner { max-width: 46rem; }
 .docs-index-title {
-  font-family: var(--font-serif-site);
+  font-family: var(--font-sans-site);
   font-size: clamp(2rem, 4.8vw, 2.9rem);
   font-weight: 700;
   line-height: 1.25;
