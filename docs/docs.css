@@ -423,7 +423,7 @@ body.docs-page {
 
 .doc-section {
   position: relative;
-  scroll-margin-top: calc(var(--header-h) + 22px);
+  /* 页头的偏移由 html 上的 scroll-padding-top 统一处理，这里不再重复设置 */
   padding-bottom: clamp(2.2rem, 4.5vw, 3.4rem);
   margin-bottom: clamp(2.2rem, 4.5vw, 3.4rem);
 }
@@ -494,6 +494,8 @@ body.docs-page {
 
 .docs-article p { color: var(--ink-2); font-size: 0.97rem; line-height: 1.9; }
 .docs-article p + p { margin-top: 0.85rem; }
+.docs-article p,
+.docs-article li { overflow-wrap: anywhere; }
 .docs-article p a,
 .doc-link {
   color: var(--accent-ink);
@@ -1115,7 +1117,7 @@ body.docs-page {
   }
 
   .doc-cards { grid-template-columns: 1fr; }
-  .doc-safety { grid-template-columns: 1fr; }
+  .doc-safety { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 720px) {
@@ -1162,6 +1164,7 @@ body.docs-page {
   .doc-figure, .doc-table-wrap, .doc-code, .doc-faq details, .doc-entry { break-inside: avoid; }
   .doc-code { background: #f4f4f4; color: #111; border-color: #ccc; padding-top: 1rem; box-shadow: none; }
   .doc-entry, .doc-card, .doc-safety-item, .doc-steps > li { box-shadow: none !important; }
+  .doc-entry { border-color: #ccc; background: #fff; }
   .doc-help { background: #eee !important; color: #111; box-shadow: none; }
   .doc-help::before { display: none; }
   .doc-help h2, .doc-help p { color: #111 !important; }

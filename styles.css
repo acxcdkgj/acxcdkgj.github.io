@@ -178,7 +178,9 @@
   50% { transform: rotate(8deg) translateY(-1.5px) scale(1.08); }
 }
 :root[data-season="newyear"] .newyear-greeting { display: inline-flex; }
-.nav-newyear { display: flex; align-items: center; }
+/* 非新年时整个列表项也隐藏，避免空 li 在带 gap 的导航里多出一段间距 */
+.nav-newyear { display: none; align-items: center; }
+:root[data-season="newyear"] .nav-newyear { display: flex; }
 
 .newyear-confetti {
   position: fixed;
